@@ -16,12 +16,13 @@ import RoutineEdit from './RoutineEdit.jsx'
 import { DEF, useStore } from '../store/useStore.js'
 import { exercisePicker, exConfigSheet } from '../sheets.jsx'
 import { EXIDX } from '../lib/exercises.js'
+import { exerciseNameFor } from '../lib/i18n.js'
 
 globalThis.IS_REACT_ACT_ENVIRONMENT = true
 let root, host
 
-function mount(ex) {
-  const S = JSON.parse(JSON.stringify(DEF))
+function mount(ex, over = {}) {
+  const S = Object.assign(JSON.parse(JSON.stringify(DEF)), over)
   S.routines = [{ id: 'r1', name: 'Push day', emoji: 'dumbbell', ex }]
   useStore.setState({ S, user: null })
   host = document.createElement('div')
@@ -65,5 +66,15 @@ describe('RoutineEdit — Add exercise at the top', () => {
     act(() => save({ sets: 4, reps: 6, mode: 'reps', weight: 50 }))
     expect(stored()).toHaveLength(2)
     expect(stored()[1]).toMatchObject({ id: '0025', sets: 4, reps: 6 })
+  })
+
+  it('offers one-tap first exercises on an empty routine and hides them once one is added', () => {
+    mount([], { favEx: ['0025'] })
+    const chip = [...host.querySelectorAll('button.mchip')].find(b => b.textContent.includes(exerciseNameFor(EXIDX['0025'])))
+    expect(chip).toBeTruthy()
+    act(() => chip.click())
+    expect(stored().map(e => e.id)).toEqual(['0025'])
+    expect(stored()[0]).toMatchObject({ sets: 3, reps: 10, weight: 0 })
+    expect(host.querySelector('button.mchip')).toBeNull()
   })
 })

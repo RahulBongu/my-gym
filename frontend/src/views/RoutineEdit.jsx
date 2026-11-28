@@ -9,6 +9,7 @@ import { uid, exerciseNameText } from '../lib/format.js'
 import { t, exerciseNameFor, exerciseNameClass } from '../lib/i18n.js'
 import { nameIn, said } from '../lib/a11y-name.js'
 import { supersetUnits, moveRoutineEntry, cleanupSg, exLine, pickedExerciseConfig } from '../lib/history.js'
+import { firstExerciseSuggestions } from '../lib/routine-suggestions.js'
 import { Thumb } from '../components/Media.jsx'
 import { glyphPicker, exercisePicker, exConfigSheet, confirmSheet, supersetSheet, printPlanSheet } from '../sheets.jsx'
 import { supersetMeta, setSupersetMeta } from '../lib/superset-meta.js'
@@ -437,14 +438,19 @@ export default function RoutineEdit() {
     cleanupSg(ex)
   })
 
+  const quickAdd = ex => {
+    edit(x => x.push({ id: ex.id, ...pickedExerciseConfig(ex.id, undefined, useStore.getState().S) }))
+    toast(t('“{0}” added to {1}', exerciseNameText(ex), r.name))
+  }
+
   const addExercise = () => exercisePicker((ex, quick) => {
-    if (quick) {
-      edit(x => x.push({ id: ex.id, ...pickedExerciseConfig(ex.id, undefined, useStore.getState().S) }))
-      toast(t('“{0}” added to {1}', exerciseNameText(ex), r.name))
-    } else {
-      exConfigSheet(ex, null, cfg => edit(x => { x.push({ id: ex.id, ...cfg }) }), null, r, null, null, undefined, { backups: true })
-    }
+    if (quick) quickAdd(ex)
+    else exConfigSheet(ex, null, cfg => edit(x => { x.push({ id: ex.id, ...cfg }) }), null, r, null, null, undefined, { backups: true })
   })
+
+  // A brand-new routine has no exercises to search from. Offer one-tap starts from what this
+  // person already loves or last logged, falling back to a small full-body set.
+  const suggestions = r.ex.length ? [] : firstExerciseSuggestions(S, 3)
 
   const units = supersetUnits(r.ex)
   // A group is a superset of two or more, or a circuit of any size (a one-exercise EMOM).
@@ -620,7 +626,18 @@ export default function RoutineEdit() {
           : item}
       </div>
     })}{reorder.drag && <div className="routine-drop-indicator" data-testid="routine-drop-indicator"
-      aria-hidden="true" style={{ top: `${reorder.drag.indicatorTop}px` }} />}</div> : <div className="empty"><div className="ico"><Icon name="dumbbell" /></div>{t('No exercises yet. Add your first one!')}</div>}
+      aria-hidden="true" style={{ top: `${reorder.drag.indicatorTop}px` }} />}</div> : <div className="empty">
+      <div className="ico"><Icon name="dumbbell" /></div>
+      {t('No exercises yet. Add your first one!')}
+      {suggestions.length > 0 && <>
+        <div className="small dim">{t('Suggested')}</div>
+        <div className="mchips" style={{ justifyContent: 'center' }}>
+          {suggestions.map(ex => <button key={ex.id} type="button" className="mchip" onClick={() => quickAdd(ex)}>
+            <Icon name="plus" style={{ fontSize: 'var(--fs-caption)', marginRight: 4 }} />{exerciseNameFor(ex)}
+          </button>)}
+        </div>
+      </>}
+    </div>}
 
     {/* Coverage of the routine as planned, so a gap shows up while you're building it
         rather than after a month of training around it. */}

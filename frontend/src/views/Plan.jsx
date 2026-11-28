@@ -205,9 +205,19 @@ export default function Plan() {
 
 // An empty routine, opened in its editor. From the Routines tab's header, and from the Schedule's
 // empty state: "Build my own plan" on Home lands there, and it said "Make one" without a way to.
-function newRoutine(update, nav) {
+// `firstDay` puts the very first routine on a weekday straight away — otherwise the new routine
+// is invisible in Schedule until you find the Routines tab and assign a day by hand. Only a
+// profile with no routines is touched, so nobody's existing week moves when they add another.
+function newRoutine(update, nav, firstDay) {
   const r = { id: uid(), name: t('New routine'), emoji: DEFAULT_GLYPH, ex: [] }
-  update(s => { s.routines.push(r) })
+  update(s => {
+    const first = !s.routines.length
+    s.routines.push(r)
+    if (Number.isInteger(firstDay) && first) {
+      const ids = [].concat(s.week[firstDay] || [])
+      s.week[firstDay] = ids.includes(r.id) ? ids : [...ids, r.id]
+    }
+  })
   nav('/plan/r/' + r.id)
 }
 
@@ -335,7 +345,7 @@ function Schedule({ S, update, nav, mode }) {
 
     {!S.routines.length && <EmptyState className="plan-empty" icon="clipboard" title={t('No routines yet.')} text={t('Make one, or grab the starter plan to get going.')}>
       <Button variant="tinted" icon="clipboard" onClick={starterPlanSheet}>{t('Load starter plan')}</Button>
-      <Button variant="plain" icon="plus" onClick={() => newRoutine(update, nav)}>{t('New routine')}</Button>
+      <Button variant="plain" icon="plus" onClick={() => newRoutine(update, nav, mode === 'rotation' ? null : weekOrder(ws)[0])}>{t('New routine')}</Button>
       {/* Workouts but no routines, an imported history mostly (#1010): start from those. */}
       {routineSources(S.workouts, 1).length > 0 && <Button variant="plain" icon="history" onClick={() => routineFromWorkoutSheet(id => nav('/plan/r/' + id))}>{t('From a past workout')}</Button>}
     </EmptyState>}

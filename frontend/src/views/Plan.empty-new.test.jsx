@@ -30,6 +30,7 @@ let host, root
 beforeEach(() => {
   mocks.nav = vi.fn()
   mocks.S = { unit: 'kg', workouts: [], exWeights: {}, week: {}, dayPlan: {}, routines: [] }
+  localStorage.removeItem('gym_plan_view')
   host = document.createElement('div')
   document.body.appendChild(host)
   root = createRoot(host)
@@ -45,6 +46,18 @@ describe('Plan with no routines', () => {
     act(() => [...empty.querySelectorAll('button')][1].click())
     expect(mocks.S.routines.length).toBe(1)
     expect(mocks.S.routines[0].ex).toEqual([])
+    expect(mocks.S.week[1]).toEqual([mocks.S.routines[0].id])
     expect(mocks.nav).toHaveBeenCalledWith('/plan/r/' + mocks.S.routines[0].id)
+  })
+
+  it('does not move an existing week when another routine is added from the Routines tab', () => {
+    localStorage.setItem('gym_plan_view', 'routines')
+    mocks.S.routines = [{ id: 'old', name: 'Old', ex: [] }]
+    mocks.S.week = { 1: ['old'] }
+    act(() => root.render(<Plan />))
+    const button = [...host.querySelectorAll('button')].find(b => b.textContent.trim() === 'New routine')
+    act(() => button.click())
+    expect(mocks.S.routines).toHaveLength(2)
+    expect(mocks.S.week).toEqual({ 1: ['old'] })
   })
 })
