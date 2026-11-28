@@ -5908,4 +5908,5 @@ export default {
   // 1.4.5 UX round, P2: timed holds in the finish summary (next hold is shorter)
   "shorter": "un po’ più corto",
   "My Gym indigo": "Indaco My Gym",
+  "My Gym fuchsia": "Fucsia My Gym",
 }

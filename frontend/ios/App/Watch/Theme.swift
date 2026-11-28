@@ -11,12 +11,11 @@ import WatchKit
  * screen is updated rarely then and every lit pixel costs.
  */
 enum Theme {
-    /// The brand's green (#a3e635, the logo's and a new profile's accent since 1.4.5), until the
-    /// phone has said which accent it wears. It is light, so the ink on it is near-black (onAccent).
-    static let green = Color(red: 0xa3 / 255, green: 0xe6 / 255, blue: 0x35 / 255)
+    /// The brand's fuchsia (#d42a70), until the phone has said which accent it wears. White reads on it.
+    static let green = Color(red: 0xd4 / 255, green: 0x2a / 255, blue: 0x70 / 255)
     static let accent = green
-    /// The brand's near-black (#0c0e12): what reads on the green.
-    static let onGreen = Color(red: 0x0c / 255, green: 0x0e / 255, blue: 0x12 / 255)
+    /// White ink on fuchsia.
+    static let onGreen = Color(red: 1, green: 1, blue: 1)
     static let orange = Color(red: 1, green: 0x9f / 255, blue: 0x0a / 255)
     static let red = Color(red: 1, green: 0x45 / 255, blue: 0x3a / 255)
     static let yellow = Color(red: 1, green: 0xd6 / 255, blue: 0x0a / 255)

@@ -22,11 +22,18 @@
     <style name="AppTheme.NoActionBarLaunch" parent="Theme.SplashScreen">
         <item name="android:background">@drawable/splash</item>
         <!-- Android 12+ draws its own splash first: Cool studio light backdrop. -->
-        <item name="windowSplashScreenBackground">#FFF3F5F9</item>
+        <item name="windowSplashScreenBackground">#FFF5F3EE</item>
     </style>
 
     <!-- The accent laid over the theme at start and on every change (AccentTheme.java, #980):
          selection handles, the native caret and a native field's highlight. -->
+    <style name="Accent.Fuchsia" parent="">
+        <item name="colorAccent">#d42a70</item>
+        <item name="colorControlActivated">#d42a70</item>
+        <item name="android:colorAccent">#d42a70</item>
+        <item name="android:colorControlActivated">#d42a70</item>
+        <item name="android:textColorHighlight">#66d42a70</item>
+    </style>
     <style name="Accent.Brand" parent="">
         <item name="colorAccent">#4f46e5</item>
         <item name="colorControlActivated">#4f46e5</item>

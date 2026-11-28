@@ -59,7 +59,7 @@ export function cardPalette(style, acc = BRAND.green) {
   const light = style === 'light'
   const a = parseColor(acc) ? acc : BRAND.green
   return light
-    ? { bg: '#f3f5f9', surface: '#ffffff', tile: '#eef2f7', label: '#0f172a', label2: '#475569', acc: a, accText: accTextOnLight(a), sep: '#e2e8f0', light: true }
+    ? { bg: '#f5f3ee', surface: '#ffffff', tile: '#edebe4', label: '#14161a', label2: '#5e626b', acc: a, accText: accTextOnLight(a), sep: '#dedcd4', light: true }
     : { bg: '#0b0f17', surface: '#151e2e', tile: '#1e293b', label: '#f8fafc', label2: '#94a3b8', acc: a, accText: a, sep: '#273549', light: false }
 }
 
@@ -67,7 +67,7 @@ export function cardPalette(style, acc = BRAND.green) {
 // corners and these exact proportions: the logo is not ours to restyle per card.
 const MARK = [[-176, -14, 352, 28], [-176, -57, 36, 114], [-125, -87, 47, 174], [78, -87, 47, 174], [140, -57, 36, 114]]
 export const MARK_ASPECT = 352 / 174
-export const BRAND = { green: '#4f46e5', ink: '#0f172a', light: '#f3f5f9', dark: '#0b0f17' }
+export const BRAND = { green: '#d42a70', ink: '#14161a', light: '#f5f3ee', dark: '#0b0f17' }
 
 /** The logo mark, `h` high, its left edge at x, centred on y. */
 export function drawMark(ctx, x, y, h, color = BRAND.green) {

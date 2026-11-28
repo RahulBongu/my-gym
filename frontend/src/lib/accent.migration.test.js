@@ -1,5 +1,5 @@
 // @vitest-environment happy-dom
-// 1.4.5+: the default profile uses My Gym electric indigo (#4f46e5). A profile started from nothing wears it; a
+// My Gym fuchsia (#d42a70) is the new default. A profile started from nothing wears it; a
 // profile that already exists keeps exactly the accent it had, whichever way its copy reaches the
 // app: the browser's saved copy, the phone's file mirror, a server pull, a sign-in, a backup, a
 // merge with another device, an older app on the other end. The rule is the one weighIn and
@@ -22,17 +22,17 @@ const blank = () => ({ workouts: [], routines: [], bodyweight: [], customEx: [] 
 const KEY = 'gym_state_v1'
 
 describe('the two defaults', () => {
-  it('a new profile gets the brand indigo, everything that never picked keeps the old one', () => {
-    expect(NEW_ACCENT).toBe('brand')
+  it('a new profile gets the brand fuchsia, everything that never picked keeps the old one', () => {
+    expect(NEW_ACCENT).toBe('fuchsia')
     expect(DEFAULT_ACCENT).toBe('lime')
-    expect(ACCENTS.brand).toBe('#4f46e5')
+    expect(ACCENTS.fuchsia).toBe('#d42a70')
     expect(ACCENTS.lime).toBe('#30d158')
     expect(DEF.accent).toBe('lime')
   })
-  it('the brand indigo comes first in the picker, the old one stays as Classic green', () => {
-    expect(Object.keys(ACCENTS)[0]).toBe('brand')
-    expect(Object.keys(ACCENTS)[1]).toBe('lime')
-    expect(ACCENT_NAMES.brand).toBe('My Gym indigo')
+  it('the brand fuchsia comes first in the picker, the old one stays as Classic green', () => {
+    expect(Object.keys(ACCENTS)[0]).toBe('fuchsia')
+    expect(Object.keys(ACCENTS)[1]).toBe('brand')
+    expect(ACCENT_NAMES.fuchsia).toBe('My Gym fuchsia')
     expect(ACCENT_NAMES.lime).toBe('Classic green')
     expect(Object.keys(ACCENT_NAMES)).toEqual(Object.keys(ACCENTS))
     expect(Object.keys(ACCENT_INK)).toEqual(Object.keys(ACCENTS))
@@ -40,10 +40,10 @@ describe('the two defaults', () => {
 })
 
 describe('a fresh install (no data at all)', () => {
-  it('freshState and a start over wear the brand green', () => {
-    expect(freshState().accent).toBe('brand')
-    expect(accentValue(freshState())).toBe('brand')
-    expect(restartedState({ lang: 'de', accent: 'sky' }).accent).toBe('brand')
+  it('freshState and a start over wear the brand fuchsia', () => {
+    expect(freshState().accent).toBe('fuchsia')
+    expect(accentValue(freshState())).toBe('fuchsia')
+    expect(restartedState({ lang: 'de', accent: 'sky' }).accent).toBe('fuchsia')
   })
 })
 
@@ -52,8 +52,8 @@ describe('a copy saved on this device before 1.4.5', () => {
   afterEach(() => localStorage.clear())
   const boot = async () => (await import('../store/useStore.js')).useStore.getState().S
 
-  it('nothing saved: the brand green', async () => {
-    expect((await boot()).accent).toBe('brand')
+  it('nothing saved: the brand fuchsia', async () => {
+    expect((await boot()).accent).toBe('fuchsia')
   })
   it('saved without an accent (from before accents existed): the old green', async () => {
     localStorage.setItem(KEY, JSON.stringify({ unit: 'kg', workouts: [{ id: 'w1' }], routines: [] }))
@@ -124,23 +124,34 @@ describe('a copy that arrives from elsewhere', () => {
 
 describe('a backup imported on this device', () => {
   afterEach(() => { localStorage.clear(); useStore.setState({ S: clone(DEF), user: null, ready: false }) })
-  it('a backup from before 1.4.5 keeps its old green, a fresh one its brand green', () => {
+  it('a backup from before 1.4.5 keeps its old green, a fresh one its brand fuchsia', () => {
     useStore.setState({ S: freshState(), user: null, ready: true })
     useStore.getState().importBackup({ unit: 'kg', workouts: [{ id: 'w1', d: '2026-09-01', entries: [] }], routines: [] })
     expect(useStore.getState().S.accent).toBe('lime')
     useStore.getState().importBackup({ ...freshState(), workouts: [{ id: 'w2', d: '2026-09-02', entries: [] }] })
-    expect(useStore.getState().S.accent).toBe('brand')
+    expect(useStore.getState().S.accent).toBe('fuchsia')
   })
 })
 
 describe('another account on this device', () => {
   afterEach(() => { localStorage.clear(); useStore.setState({ S: clone(DEF), user: null, ready: false }) })
-  it('starts its new profile on the brand green, and the account’s own copy brings its accent', () => {
+  it('starts its new profile on the brand fuchsia, and the account’s own copy brings its accent', () => {
     localStorage.setItem('gym_owner', 'user-1')
     useStore.setState({ S: { ...clone(DEF), accent: 'pink', workouts: [{ id: 'w1', d: '2026-09-01', entries: [] }] }, user: { id: 'user-1' } })
     useStore.getState().setUser({ id: 'user-2', name: 'Two' })
-    expect(useStore.getState().S.accent).toBe('brand')
+    expect(useStore.getState().S.accent).toBe('fuchsia')
     expect(restoredStateFor(useStore.getState().S, { workouts: [{ id: 'w9' }] }).accent).toBe('lime')
+  })
+})
+
+describe('the brand fuchsia everywhere it is drawn', () => {
+  it('carries pure white ink, passing the 4.5:1 AA text bar on fuchsia buttons', () => {
+    expect(accentPair('fuchsia')).toEqual({ accent: '#d42a70', ink: '#ffffff' })
+    expect(contrast('#d42a70', '#ffffff')).toBeGreaterThanOrEqual(4.5)
+  })
+  it('goes to the watches as it is, with its ink', () => {
+    expect(watchAccent({ accent: 'fuchsia' })).toEqual({ accent: '#d42a70', onAccent: '#ffffff' })
+    expect(garminLook(watchAccent({ accent: 'fuchsia' }))).toMatchObject({ accent: '#d42a70', onAccent: '#ffffff' })
   })
 })
 

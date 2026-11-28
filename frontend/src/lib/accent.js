@@ -24,7 +24,7 @@ import { ACCENTS, ACCENT_INK } from './format.js'
 //   is laid over useStore's DEF, whose accent is this, so a profile that never picked one keeps the
 //   iOS green it always had and nothing changes under anyone on an update (accent.migration.test.js).
 //   An older app reading 'brand' does not know it and draws its own default, this same green.
-export const NEW_ACCENT = 'brand'
+export const NEW_ACCENT = 'fuchsia'
 export const DEFAULT_ACCENT = 'lime'
 export const CUSTOM = 'custom'
 
@@ -108,7 +108,7 @@ export function inkOn(hex) {
 // on the theme, and at least 2:1 away from --label-2.
 export const THEMES = {
   dark: { bgs: ['#0b0f17', '#151e2e'], min: 3, toward: '#ffffff', label2: ['#7e8ba0', '#7e8ba0'] },
-  light: { bgs: ['#f3f5f9', '#ffffff'], min: 3, toward: '#000000', label2: ['#64748b', '#64748b'] },
+  light: { bgs: ['#f5f3ee', '#ffffff'], min: 3, toward: '#000000', label2: ['#5e626b', '#5e626b'] },
 }
 // Below this HSL saturation a colour counts as a grey (white, black, #808080, near-whites).
 export const GREY_SAT = 0.25

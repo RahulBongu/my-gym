@@ -5898,4 +5898,5 @@ export default {
   // 1.4.5 UX round, P2: timed holds in the finish summary (next hold is shorter)
   "shorter": "조금 짧게",
   "My Gym indigo": "My Gym 인디고",
+  "My Gym fuchsia": "My Gym 푸크시아",
 }

@@ -45,10 +45,10 @@
   --yellow:#ffd60a; --teal:#40c8e0; --indigo:#5e5ce6; --pink:#ff375f;
   --purple:#bf5af2; --mint:#63e6e2; --brown:#ac8e68; --grey:#8e8e93;
 
-  /* accent (per-account, synced — Electric Indigo default) */
-  --acc:  #60a5fa;
-  --acc-2:#3b82f6;
-  --on-acc:#0f172a;
+  /* accent (per-account, synced — My Gym fuchsia default) */
+  --acc:  #d42a70;
+  --acc-2:#8e1a4d;
+  --on-acc:#ffffff;
   --acc-soft: color-mix(in srgb, var(--acc) 16%, transparent);
   --acc-line: color-mix(in srgb, var(--acc) 38%, transparent);
   /* The accent as text, an icon or a focus ring: the accent itself in the dark theme. In the light
@@ -110,23 +110,24 @@
 }
 
 :root[data-theme="light"] {
-  --bg:        #F3F5F9;
-  --bg-el:     #EAEEF5;
+  /* Bone paper & fuchsia: warm paper canvas, off-white cards, warm sand nested fill */
+  --bg:        #F5F3EE;
+  --bg-el:     #EDEBE4;
   --surface:   #FFFFFF;
-  --surface-2: #EEF2F7;
-  --surface-3: #E2E7F0;
+  --surface-2: #F0EEE8;
+  --surface-3: #E5E2DA;
   --surface-raised: #FFFFFF;
-  --raised-line: rgba(15,23,42,.08);
-  --border-card: #E2E8F0;
+  --raised-line: rgba(20,22,26,.08);
+  --border-card: #DEDCD4;
 
-  --label:     #0F172A;
-  --label-2:   rgba(15,23,42,.70);
-  --label-3:   rgba(15,23,42,.38);
-  --label-4:   rgba(15,23,42,.18);
+  --label:     #14161A;
+  --label-2:   rgba(20,22,26,.72);
+  --label-3:   rgba(20,22,26,.40);
+  --label-4:   rgba(20,22,26,.20);
   --label-dim: var(--label-2);
 
-  --sep:       rgba(15,23,42,.18);
-  --sep-op:    rgba(15,23,42,.11);
+  --sep:       rgba(20,22,26,.18);
+  --sep-op:    rgba(20,22,26,.11);
 
   --blue:#007aff; --green:#34c759; --red:#ff3b30; --orange:#ff9500;
   --yellow:#ffcc00; --teal:#30b0c7; --indigo:#4f46e5; --pink:#ff2d55;
@@ -135,7 +136,9 @@
   --on-acc:#ffffff;
 }
 
-/* My Gym Electric Indigo brand accent: dark mode #60A5FA (#0f172a on-acc), light mode #4F46E5 (#ffffff on-acc, #4338CA accessible text ink) */
+/* My Gym brand accents. Fuchsia is the new default; indigo stays for profiles that already wear it. */
+:root[data-accent="fuchsia"] { --acc:#d42a70; --acc-2:#8e1a4d; --on-acc:#ffffff; --knob-ring:rgba(0,0,0,.28); --green:#30d158; --on-green:#0c0e12 }
+:root[data-theme="light"][data-accent="fuchsia"] { --acc:#d42a70; --acc-2:#8e1a4d; --acc-ink:#8e1a4d; --win-ink:#8e1a4d }
 :root[data-accent="brand"] { --acc:#60a5fa; --acc-2:#3b82f6; --on-acc:#0f172a; --knob-ring:rgba(0,0,0,.28); --green:#30d158; --on-green:#0c0e12 }
 :root[data-theme="light"][data-accent="brand"] { --acc:#4f46e5; --acc-2:#4338ca; --green:#15803d; --green-ink:#15803d; --win-ink:#15803d }
 /* the other accents: Apple's system colours, so a recolour never looks off-system */
@@ -220,7 +223,7 @@ html{
 }
 body{
   background:var(--bg);color:var(--label);
-  font-family:'Inter',-apple-system,BlinkMacSystemFont,'SF Pro Text','SF Pro Display','Segoe UI',Roboto,system-ui,sans-serif;
+  font-family:'Space Grotesk',-apple-system,BlinkMacSystemFont,'SF Pro Text','SF Pro Display','Segoe UI',Roboto,system-ui,sans-serif;
   font-size:var(--fs-body);line-height:var(--lh-body);letter-spacing:var(--ls-body);
   min-height:100vh;min-height:100dvh;overscroll-behavior-y:none;overflow-x:clip;
   -webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;
@@ -228,7 +231,8 @@ body{
   font-variant-numeric:tabular-nums;
 }
 .title,.h1,.h2,.h3,h1,h2,h3,.nav-title,.brand-title,.page-title{
-  font-family:'Plus Jakarta Sans','Inter',-apple-system,sans-serif;
+  font-family:'Barlow Condensed','Space Grotesk',-apple-system,sans-serif;
+  font-stretch:condensed;letter-spacing:-.012em;text-transform:uppercase;
 }
 /* Opened from the Home Screen on iOS 26 the page is laid out one status bar short of the screen it
    is drawn on (WebKit bug 301108: viewport-fit=cover with the black-translucent status bar puts the
