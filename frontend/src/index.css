@@ -45,10 +45,10 @@
   --yellow:#ffd60a; --teal:#40c8e0; --indigo:#5e5ce6; --pink:#ff375f;
   --purple:#bf5af2; --mint:#63e6e2; --brown:#ac8e68; --grey:#8e8e93;
 
-  /* accent (per-account, synced — My Gym fuchsia default) */
-  --acc:  #d42a70;
-  --acc-2:#8e1a4d;
-  --on-acc:#ffffff;
+  /* accent (per-account, synced — My Gym acid default) */
+  --acc:  #d4ff00;
+  --acc-2:#9fc400;
+  --on-acc:#14161a;
   --acc-soft: color-mix(in srgb, var(--acc) 16%, transparent);
   --acc-line: color-mix(in srgb, var(--acc) 38%, transparent);
   /* The accent as text, an icon or a focus ring: the accent itself in the dark theme. In the light
@@ -110,7 +110,7 @@
 }
 
 :root[data-theme="light"] {
-  /* Bone paper & fuchsia: warm paper canvas, off-white cards, warm sand nested fill */
+  /* Bone paper & acid: warm paper canvas, off-white cards, warm sand nested fill */
   --bg:        #F5F3EE;
   --bg-el:     #EDEBE4;
   --surface:   #FFFFFF;
@@ -136,9 +136,12 @@
   --on-acc:#ffffff;
 }
 
-/* My Gym brand accents. Fuchsia is the new default; indigo stays for profiles that already wear it. */
-:root[data-accent="fuchsia"] { --acc:#d42a70; --acc-2:#8e1a4d; --on-acc:#ffffff; --knob-ring:rgba(0,0,0,.28); --green:#30d158; --on-green:#0c0e12 }
-:root[data-theme="light"][data-accent="fuchsia"] { --acc:#d42a70; --acc-2:#8e1a4d; --acc-ink:#8e1a4d; --win-ink:#8e1a4d }
+/* My Gym brand accents. Acid (#d4ff00) is the new default; indigo stays for profiles that already
+   wear it. Acid is so light that a solid fill always takes near-black ink, never white (WCAG AA):
+   the deeper #9fc400 is its pressed shade, and #f1ffd2 its soft tint. On that tint, and on the bone
+   paper, words take the AA text shade #5c7000: #9fc400 itself only reaches 1.9:1 there. */
+:root[data-accent="acid"] { --acc:#d4ff00; --acc-2:#9fc400; --on-acc:#14161a; --knob-ring:rgba(0,0,0,.28); --green:#30d158; --on-green:#0c0e12 }
+:root[data-theme="light"][data-accent="acid"] { --on-acc:#14161a; --acc-ink:#5c7000; --win-ink:#5c7000; --acc-soft:#f1ffd2 }
 :root[data-accent="brand"] { --acc:#60a5fa; --acc-2:#3b82f6; --on-acc:#0f172a; --knob-ring:rgba(0,0,0,.28); --green:#30d158; --on-green:#0c0e12 }
 :root[data-theme="light"][data-accent="brand"] { --acc:#4f46e5; --acc-2:#4338ca; --green:#15803d; --green-ink:#15803d; --win-ink:#15803d }
 /* the other accents: Apple's system colours, so a recolour never looks off-system */

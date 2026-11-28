@@ -5898,5 +5898,5 @@ export default {
   // 1.4.5 UX round, P2: timed holds in the finish summary (next hold is shorter)
   "shorter": "थोड़ा छोटा",
   "My Gym indigo": "My Gym इंडिगो",
-  "My Gym fuchsia": "My Gym फ़्यूशिया",
+  "My Gym acid": "My Gym एसिड",
 }

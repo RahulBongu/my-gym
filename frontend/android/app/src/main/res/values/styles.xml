@@ -27,12 +27,13 @@
 
     <!-- The accent laid over the theme at start and on every change (AccentTheme.java, #980):
          selection handles, the native caret and a native field's highlight. -->
-    <style name="Accent.Fuchsia" parent="">
-        <item name="colorAccent">#d42a70</item>
-        <item name="colorControlActivated">#d42a70</item>
-        <item name="android:colorAccent">#d42a70</item>
-        <item name="android:colorControlActivated">#d42a70</item>
-        <item name="android:textColorHighlight">#66d42a70</item>
+    <!-- Acid is so light that the native handles and caret need near-black ink, not white. -->
+    <style name="Accent.Acid" parent="">
+        <item name="colorAccent">#d4ff00</item>
+        <item name="colorControlActivated">#d4ff00</item>
+        <item name="android:colorAccent">#d4ff00</item>
+        <item name="android:colorControlActivated">#d4ff00</item>
+        <item name="android:textColorHighlight">#66d4ff00</item>
     </style>
     <style name="Accent.Brand" parent="">
         <item name="colorAccent">#4f46e5</item>

@@ -30,6 +30,10 @@ describe('exerciseNameText', () => {
 
 // QA 1.3.9: the accent swatches' screen-reader names were the internal keys ("lime", "sky").
 describe('ACCENT_NAMES', () => {
+  it('names the brand acid for a screen reader', async () => {
+    const { ACCENT_NAMES } = await import('./format.js')
+    expect(ACCENT_NAMES.acid).toBe('My Gym acid')
+  })
   it('names every accent, in every language pack', async () => {
     const { ACCENTS, ACCENT_NAMES } = await import('./format.js')
     expect(Object.keys(ACCENT_NAMES).sort()).toEqual(Object.keys(ACCENTS).sort())

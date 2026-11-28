@@ -5891,5 +5891,5 @@ export default {
   // 1.4.5 UX round, P2: timed holds in the finish summary (next hold is shorter)
   "shorter": "縮短一點",
   "My Gym indigo": "My Gym 靛藍",
-  "My Gym fuchsia": "My Gym 紫紅",
+  "My Gym acid": "My Gym 酸性綠",
 }

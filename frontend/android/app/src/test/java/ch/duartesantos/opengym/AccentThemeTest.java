@@ -20,9 +20,9 @@ public class AccentThemeTest {
     }
 
     @Test
-    public void theBrandFuchsiaComesFirst() {
-        assertEquals("fuchsia", AccentTheme.NAMES[0]);
-        assertEquals(0xd42a70, AccentTheme.COLORS[0]);
+    public void theBrandAcidComesFirst() {
+        assertEquals("acid", AccentTheme.NAMES[0]);
+        assertEquals(0xd4ff00, AccentTheme.COLORS[0]);
         assertEquals("brand", AccentTheme.NAMES[1]);
     }
 

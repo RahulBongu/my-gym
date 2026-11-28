@@ -1,5 +1,5 @@
 // @vitest-environment happy-dom
-// My Gym fuchsia (#d42a70) is the new default. A profile started from nothing wears it; a
+// My Gym acid (#d4ff00) is the new default. A profile started from nothing wears it; a
 // profile that already exists keeps exactly the accent it had, whichever way its copy reaches the
 // app: the browser's saved copy, the phone's file mirror, a server pull, a sign-in, a backup, a
 // merge with another device, an older app on the other end. The rule is the one weighIn and
@@ -11,7 +11,7 @@ vi.mock('./api.js', () => ({ api: vi.fn(), setRemoteAuth: vi.fn() }))
 vi.mock('../store/useUI.js', () => ({ useUI: { getState: () => ({ toast: vi.fn() }) } }))
 
 import { DEF, freshState, restartedState, restoredStateFor, useStore } from '../store/useStore.js'
-import { ACCENTS, ACCENT_INK, ACCENT_NAMES } from './format.js'
+import { ACID, ACCENTS, ACCENT_INK, ACCENT_NAMES } from './format.js'
 import { NEW_ACCENT, DEFAULT_ACCENT, accentKey, accentValue, accentPair, sanitizeAccent, contrast } from './accent.js'
 import { mergeStates } from './sync-merge.js'
 import { watchAccent } from './watch-sync.js'
@@ -22,17 +22,17 @@ const blank = () => ({ workouts: [], routines: [], bodyweight: [], customEx: [] 
 const KEY = 'gym_state_v1'
 
 describe('the two defaults', () => {
-  it('a new profile gets the brand fuchsia, everything that never picked keeps the old one', () => {
-    expect(NEW_ACCENT).toBe('fuchsia')
+  it('a new profile gets the brand acid, everything that never picked keeps the old one', () => {
+    expect(NEW_ACCENT).toBe('acid')
     expect(DEFAULT_ACCENT).toBe('lime')
-    expect(ACCENTS.fuchsia).toBe('#d42a70')
+    expect(ACCENTS.acid).toBe('#d4ff00')
     expect(ACCENTS.lime).toBe('#30d158')
     expect(DEF.accent).toBe('lime')
   })
-  it('the brand fuchsia comes first in the picker, the old one stays as Classic green', () => {
-    expect(Object.keys(ACCENTS)[0]).toBe('fuchsia')
+  it('the brand acid comes first in the picker, the old one stays as Classic green', () => {
+    expect(Object.keys(ACCENTS)[0]).toBe('acid')
     expect(Object.keys(ACCENTS)[1]).toBe('brand')
-    expect(ACCENT_NAMES.fuchsia).toBe('My Gym fuchsia')
+    expect(ACCENT_NAMES.acid).toBe('My Gym acid')
     expect(ACCENT_NAMES.lime).toBe('Classic green')
     expect(Object.keys(ACCENT_NAMES)).toEqual(Object.keys(ACCENTS))
     expect(Object.keys(ACCENT_INK)).toEqual(Object.keys(ACCENTS))
@@ -40,10 +40,10 @@ describe('the two defaults', () => {
 })
 
 describe('a fresh install (no data at all)', () => {
-  it('freshState and a start over wear the brand fuchsia', () => {
-    expect(freshState().accent).toBe('fuchsia')
-    expect(accentValue(freshState())).toBe('fuchsia')
-    expect(restartedState({ lang: 'de', accent: 'sky' }).accent).toBe('fuchsia')
+  it('freshState and a start over wear the brand acid', () => {
+    expect(freshState().accent).toBe('acid')
+    expect(accentValue(freshState())).toBe('acid')
+    expect(restartedState({ lang: 'de', accent: 'sky' }).accent).toBe('acid')
   })
 })
 
@@ -52,8 +52,8 @@ describe('a copy saved on this device before 1.4.5', () => {
   afterEach(() => localStorage.clear())
   const boot = async () => (await import('../store/useStore.js')).useStore.getState().S
 
-  it('nothing saved: the brand fuchsia', async () => {
-    expect((await boot()).accent).toBe('fuchsia')
+  it('nothing saved: the brand acid', async () => {
+    expect((await boot()).accent).toBe('acid')
   })
   it('saved without an accent (from before accents existed): the old green', async () => {
     localStorage.setItem(KEY, JSON.stringify({ unit: 'kg', workouts: [{ id: 'w1' }], routines: [] }))
@@ -124,34 +124,34 @@ describe('a copy that arrives from elsewhere', () => {
 
 describe('a backup imported on this device', () => {
   afterEach(() => { localStorage.clear(); useStore.setState({ S: clone(DEF), user: null, ready: false }) })
-  it('a backup from before 1.4.5 keeps its old green, a fresh one its brand fuchsia', () => {
+  it('a backup from before 1.4.5 keeps its old green, a fresh one its brand acid', () => {
     useStore.setState({ S: freshState(), user: null, ready: true })
     useStore.getState().importBackup({ unit: 'kg', workouts: [{ id: 'w1', d: '2026-09-01', entries: [] }], routines: [] })
     expect(useStore.getState().S.accent).toBe('lime')
     useStore.getState().importBackup({ ...freshState(), workouts: [{ id: 'w2', d: '2026-09-02', entries: [] }] })
-    expect(useStore.getState().S.accent).toBe('fuchsia')
+    expect(useStore.getState().S.accent).toBe('acid')
   })
 })
 
 describe('another account on this device', () => {
   afterEach(() => { localStorage.clear(); useStore.setState({ S: clone(DEF), user: null, ready: false }) })
-  it('starts its new profile on the brand fuchsia, and the account’s own copy brings its accent', () => {
+  it('starts its new profile on the brand acid, and the account’s own copy brings its accent', () => {
     localStorage.setItem('gym_owner', 'user-1')
     useStore.setState({ S: { ...clone(DEF), accent: 'pink', workouts: [{ id: 'w1', d: '2026-09-01', entries: [] }] }, user: { id: 'user-1' } })
     useStore.getState().setUser({ id: 'user-2', name: 'Two' })
-    expect(useStore.getState().S.accent).toBe('fuchsia')
+    expect(useStore.getState().S.accent).toBe('acid')
     expect(restoredStateFor(useStore.getState().S, { workouts: [{ id: 'w9' }] }).accent).toBe('lime')
   })
 })
 
-describe('the brand fuchsia everywhere it is drawn', () => {
-  it('carries pure white ink, passing the 4.5:1 AA text bar on fuchsia buttons', () => {
-    expect(accentPair('fuchsia')).toEqual({ accent: '#d42a70', ink: '#ffffff' })
-    expect(contrast('#d42a70', '#ffffff')).toBeGreaterThanOrEqual(4.5)
+describe('the brand acid everywhere it is drawn', () => {
+  it('carries near-black ink, passing the 4.5:1 AA text bar on acid buttons', () => {
+    expect(accentPair('acid')).toEqual({ accent: '#d4ff00', ink: '#14161a' })
+    expect(contrast('#d4ff00', '#14161a')).toBeGreaterThanOrEqual(4.5)
   })
   it('goes to the watches as it is, with its ink', () => {
-    expect(watchAccent({ accent: 'fuchsia' })).toEqual({ accent: '#d42a70', onAccent: '#ffffff' })
-    expect(garminLook(watchAccent({ accent: 'fuchsia' }))).toMatchObject({ accent: '#d42a70', onAccent: '#ffffff' })
+    expect(watchAccent({ accent: 'acid' })).toEqual({ accent: '#d4ff00', onAccent: '#14161a' })
+    expect(garminLook(watchAccent({ accent: 'acid' }))).toMatchObject({ accent: '#d4ff00', onAccent: '#14161a' })
   })
 })
 
@@ -167,5 +167,17 @@ describe('the brand indigo everywhere it is drawn', () => {
   })
   it('the ink of every preset reads at 3:1 (button text, large) or better on its swatch', () => {
     for (const [k, c] of Object.entries(ACCENTS)) expect(contrast(c, ACCENT_INK[k]), k).toBeGreaterThanOrEqual(3)
+  })
+})
+
+describe('the acid palette', () => {
+  it('uses near-black ink on the solid fill and an AA text shade on the soft tint', () => {
+    expect(ACID).toEqual({ base: '#d4ff00', deep: '#9fc400', soft: '#f1ffd2', ink: '#14161a', text: '#5c7000' })
+    expect(ACCENTS.acid).toBe(ACID.base)
+    expect(ACCENT_INK.acid).toBe(ACID.ink)
+    expect(contrast(ACID.base, ACID.ink)).toBeGreaterThanOrEqual(4.5)
+    expect(contrast(ACID.text, ACID.soft)).toBeGreaterThanOrEqual(4.5)
+    expect(contrast(ACID.text, '#f5f3ee')).toBeGreaterThanOrEqual(4.5)
+    expect(contrast(ACID.text, '#ffffff')).toBeGreaterThanOrEqual(4.5)
   })
 })

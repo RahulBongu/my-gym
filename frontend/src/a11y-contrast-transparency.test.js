@@ -126,6 +126,27 @@ describe('small text that is read, not decoration', () => {
   })
 })
 
+describe('the acid accent', () => {
+  const css = read('index.css')
+  const acid = rule(css, ':root[data-accent="acid"]')
+  const light = rule(css, ':root[data-theme="light"][data-accent="acid"]')
+  it('puts near-black ink on the solid fill in both themes', () => {
+    expect(token(acid, '--acc').toLowerCase()).toBe('#d4ff00')
+    expect(token(acid, '--acc-2').toLowerCase()).toBe('#9fc400')
+    expect(token(acid, '--on-acc').toLowerCase()).toBe('#14161a')
+    expect(token(light, '--on-acc').toLowerCase()).toBe('#14161a')
+    expect(ratio(hex(token(acid, '--acc')), hex(token(acid, '--on-acc')))).toBeGreaterThanOrEqual(4.5)
+  })
+  it('uses a deep AA text ink and the soft acid tint for words on light paper', () => {
+    const ink = token(light, '--acc-ink').toLowerCase()
+    expect(ink).toBe('#5c7000')
+    expect(token(light, '--win-ink').toLowerCase()).toBe(ink)
+    expect(token(light, '--acc-soft').toLowerCase()).toBe('#f1ffd2')
+    expect(ratio(hex(ink), hex(token(light, '--acc-soft')))).toBeGreaterThanOrEqual(4.5)
+    expect(ratio(hex(ink), [255, 255, 255])).toBeGreaterThanOrEqual(4.5)
+  })
+})
+
 describe('status colours as words use their ink shade (light theme, QA 1.4.5)', () => {
   const src = f => readFileSync(resolve(process.cwd(), 'src', f), 'utf8')
   it('the running clock under the tab bar\'s Start button', () => {
