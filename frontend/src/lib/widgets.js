@@ -34,7 +34,7 @@ import { challengeTitle, challengeCount, doneLine } from './challenge-copy.js'
 import { deriveSessionName } from './session-merge.js'
 import { queueOf, weekTally } from './queue.js'
 import { workoutsLeft } from './week-left.js'
-import { todayISO, isoOf, fmtNum, weekStartOf, startOfWeek, weekKey, exerciseNameText } from './format.js'
+import { todayISO, isoOf, fmtNum, weekStartOf, startOfWeek, weekKey, exerciseNameText, ACID } from './format.js'
 import { accentPair, accentValue } from './accent.js'
 import { speedUnitOf } from './speed.js'
 import { isOn } from './modules.js'
@@ -229,8 +229,8 @@ export function buildWidgetSnapshot (S, { today = todayISO() } = {}) {
     weekFrom,
     weekUntil: shift(weekFrom, 7),
     unit: st.unit === 'lb' ? 'lb' : 'kg',
-    accent: pair?.accent || '#4f46e5',
-    ink: pair?.ink || '#ffffff',
+    accent: pair?.accent || ACID.base,
+    ink: pair?.ink || ACID.ink,
     days,
     week: { done: week.done || 0, planned: week.planned || 0 },
     // v1.4.5 (#753): what is left of the week's plan, { left, of }, or null with no plan (a

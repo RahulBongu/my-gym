@@ -141,7 +141,7 @@
    the deeper #9fc400 is its pressed shade, and #f1ffd2 its soft tint. On that tint, and on the bone
    paper, words take the AA text shade #5c7000: #9fc400 itself only reaches 1.9:1 there. */
 :root[data-accent="acid"] { --acc:#d4ff00; --acc-2:#9fc400; --on-acc:#14161a; --knob-ring:rgba(0,0,0,.28); --green:#30d158; --on-green:#0c0e12 }
-:root[data-theme="light"][data-accent="acid"] { --on-acc:#14161a; --acc-ink:#5c7000; --win-ink:#5c7000; --acc-soft:#f1ffd2 }
+:root[data-theme="light"][data-accent="acid"] { --acc-ink:#5c7000; --on-acc:#14161a; --win-ink:#5c7000; --acc-soft:#f1ffd2 }
 :root[data-accent="brand"] { --acc:#60a5fa; --acc-2:#3b82f6; --on-acc:#0f172a; --knob-ring:rgba(0,0,0,.28); --green:#30d158; --on-green:#0c0e12 }
 :root[data-theme="light"][data-accent="brand"] { --acc:#4f46e5; --acc-2:#4338ca; --green:#15803d; --green-ink:#15803d; --win-ink:#15803d }
 /* the other accents: Apple's system colours, so a recolour never looks off-system */
@@ -3284,29 +3284,26 @@ button.wl-summary{width:100%;padding:0 0 10px;text-align:start;border-radius:var
   background:var(--acc);color:var(--on-acc);
   padding:7px 15px;border-radius:999px;font-weight:600;
 }
+/* Bone paper & acid: the hero is the same off-white card as the rest of the page, with acid
+   reserved for the Start tag. The old dark indigo panel made Home disagree with every other
+   screen in the light theme and hid the acid tokens behind its own hardcoded palette. */
 :root[data-theme="light"] .home-hero{
-  background:linear-gradient(145deg,#0F172A 0%,#1E293B 100%);
-  color:#F8FAFC;
-  border:0;
-  box-shadow:0 16px 34px -10px rgba(15,23,42,.32);
-  --label:#F8FAFC;
-  --label-2:rgba(248,250,252,.72);
-  --label-3:rgba(248,250,252,.42);
-  --surface-2:rgba(255,255,255,.09);
-  --surface-3:rgba(255,255,255,.16);
-  --acc-ink:#A5B4FC;
-  --press-fill:rgba(255,255,255,.14);
+  background:var(--surface);
+  color:var(--label);
+  border:1px solid var(--border-card);
+  box-shadow:none;
+  --press-fill:var(--surface-2);
 }
 :root[data-theme="light"] .home-hero .iconbtn{
-  background:rgba(255,255,255,.10);color:#F8FAFC;border:0;box-shadow:none;
+  background:var(--surface-2);color:var(--label);border:0;box-shadow:none;
 }
-:root[data-theme="light"] .home-hero .wday .dot.done{background:#34D399}
+:root[data-theme="light"] .home-hero .wday .dot.done{background:var(--acc-ink)}
 :root[data-theme="light"] .home-hero .today-row{
-  background:rgba(255,255,255,.08);
-  border:1px solid rgba(255,255,255,.10);
+  background:var(--surface-2);
+  border:1px solid var(--border-card);
 }
 :root[data-theme="light"] .home-hero .tag.acc{
-  background:#4F46E5;color:#FFFFFF;
+  background:var(--acc);color:var(--on-acc);
 }
 .hero-exs{
   display:flex;flex-wrap:wrap;gap:6px;margin-top:10px;
@@ -4729,10 +4726,9 @@ button.wl-summary{width:100%;padding:0 0 10px;text-align:start;border-radius:var
 /* The openGym logo (components/BrandLogo.jsx, assets/logo): brand colours whatever the accent, the
    type 700 with tight tracking, the mark 1.07em high with its middle 0.36em over the baseline. */
 .brand-lockup{display:inline-block;font-weight:700;letter-spacing:-.036em;line-height:1.1;white-space:nowrap;unicode-bidi:isolate;direction:ltr}
-.brand-lockup-mark{display:inline-block;height:1.07em;width:calc(1.07em * 352 / 174);vertical-align:-.175em;margin-inline-end:.2em;fill:var(--acc,#4f46e5)}
-.brand-lockup-open{color:#F8FAFC}
-.brand-lockup-gym{color:var(--acc,#4f46e5)}
-:root[data-theme="light"] .brand-lockup-open{color:#0F172A}
+.brand-lockup-mark{display:inline-block;height:1.07em;width:calc(1.07em * 352 / 174);vertical-align:-.175em;margin-inline-end:.2em;fill:var(--acc-ink,var(--acc,#d4ff00))}
+.brand-lockup-open{color:var(--label)}
+.brand-lockup-gym{color:var(--acc-ink,var(--acc,#d4ff00))}
 
 /* Add set / Warm-up / Remove: 44px tall, the leading glyph on the card's content edge; wrapped siblings share the same edge */
 .wk-add{min-height:44px;margin-inline-start:-14px}

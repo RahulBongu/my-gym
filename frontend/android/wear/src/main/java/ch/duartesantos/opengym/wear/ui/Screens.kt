@@ -309,16 +309,16 @@ private fun Stat(n: Int, label: String) {
     }
 }
 
-/** The logo mark (assets/logo/opengym-mark.svg) in brand electric indigo, for a screen with nothing else to show. */
+/** The logo mark (assets/logo/opengym-mark.svg) in brand acid, for a screen with nothing else to show. */
 @Composable
 fun LogoMark() {
     androidx.compose.foundation.Canvas(Modifier.size(60.dp, (60f * 174f / 352f).dp)) {
         val s = size.width / 352f
-        val green = androidx.compose.ui.graphics.Color(0xFF60A5FA)
+        val acid = androidx.compose.ui.graphics.Color(0xFFD4FF00)
         // x, y, width, height on the mark's own 352 x 174 grid: square corners, these exact proportions.
         for (r in arrayOf(floatArrayOf(0f, 73f, 352f, 28f), floatArrayOf(0f, 30f, 36f, 114f), floatArrayOf(51f, 0f, 47f, 174f),
                 floatArrayOf(254f, 0f, 47f, 174f), floatArrayOf(316f, 30f, 36f, 114f))) {
-            drawRect(green, androidx.compose.ui.geometry.Offset(r[0] * s, r[1] * s), androidx.compose.ui.geometry.Size(r[2] * s, r[3] * s))
+            drawRect(acid, androidx.compose.ui.geometry.Offset(r[0] * s, r[1] * s), androidx.compose.ui.geometry.Size(r[2] * s, r[3] * s))
         }
     }
 }

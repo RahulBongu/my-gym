@@ -55,7 +55,7 @@ extension EnvironmentValues {
 }
 
 extension Color {
-    /// "#a3e635" as a colour, nil for anything else (WatchCore's Hex).
+    /// "#d4ff00" as a colour, nil for anything else (WatchCore's Hex).
     init?(hex: String?) {
         guard let c = Hex.rgb(hex) else { return nil }
         self.init(red: c.r, green: c.g, blue: c.b)

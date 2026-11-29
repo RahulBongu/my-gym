@@ -170,13 +170,13 @@ const CHART_CSS = `
   svg .ax { font-size: 9px; fill: #8a909d; font-family: inherit; }
   svg .val { font-size: 9.5px; fill: #3b404b; font-weight: 600; font-family: inherit; }
   svg .bar { fill: #6b7180; }
-  svg .bar.hot { fill: #4338ca; }
+  svg .bar.hot { fill: #5c7000; }
   svg .line { fill: none; stroke: #334155; stroke-width: 1.6; stroke-linejoin: round; stroke-linecap: round; }
   svg .dot { fill: #334155; stroke: #fff; stroke-width: 1.2; }
-  svg .dot.hot { fill: #4f46e5; stroke: #3730a3; stroke-width: 1.4; }
+  svg .dot.hot { fill: #5c7000; stroke: #3d4a00; stroke-width: 1.4; }
   svg.cal { display: block; }
-  svg.cal .l0 { fill: #eef2f7; } svg.cal .l1 { fill: #e0e7ff; } svg.cal .l2 { fill: #a5b4fc; }
-  svg.cal .l3 { fill: #6366f1; } svg.cal .l4 { fill: #3730a3; }
+  svg.cal .l0 { fill: #f1ffd2; } svg.cal .l1 { fill: #d4ff00; } svg.cal .l2 { fill: #9fc400; }
+  svg.cal .l3 { fill: #5c7000; } svg.cal .l4 { fill: #3d4a00; }
 `
 
 /* ------------------------------- shared page CSS ------------------------------- */

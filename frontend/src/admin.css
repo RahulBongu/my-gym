@@ -158,4 +158,4 @@
 .adm-risk svg{flex:none;color:var(--orange);margin-top:2px}
 .adm-tip{display:flex;gap:8px;align-items:flex-start}
 .adm-tip svg{flex:none;color:var(--yellow);margin-top:2px}
-.adm-tip a{color:var(--acc)}
+.adm-tip a{color:var(--acc-ink)}

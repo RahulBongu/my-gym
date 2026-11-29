@@ -333,13 +333,13 @@
 .connect{padding-top:24px}
 .connect-head{text-align:center;margin-bottom:18px}
 .connect-head h1{font-size:var(--fs-title2);margin:12px 0 6px}
-.connect-i{display:inline-flex;align-items:center;justify-content:center;width:56px;height:56px;border-radius:16px;background:var(--acc-soft);color:var(--acc);font-size:26px}
+.connect-i{display:inline-flex;align-items:center;justify-content:center;width:56px;height:56px;border-radius:16px;background:var(--acc-soft);color:var(--acc-ink);font-size:26px}
 
 /* What the Coach offered to do, under its answer (components/CoachActions.jsx). */
 .coach-acts{display:flex;flex-direction:column;gap:8px;margin-top:8px;width:100%}
 .coach-act{display:flex;align-items:center;gap:10px;width:100%;padding:11px 12px;border-radius:14px;border:1px solid var(--sep);background:var(--surface);color:var(--label);font:inherit;text-align:start;cursor:pointer;transition:transform 140ms cubic-bezier(.23,1,.32,1),background-color 160ms ease}
 .coach-act:active{transform:scale(.98);background:var(--surface-2)}
-.coach-act-i{display:inline-flex;align-items:center;justify-content:center;width:32px;height:32px;border-radius:9px;background:var(--acc-soft);color:var(--acc);flex:none}
+.coach-act-i{display:inline-flex;align-items:center;justify-content:center;width:32px;height:32px;border-radius:9px;background:var(--acc-soft);color:var(--acc-ink);flex:none}
 .coach-act-t{display:flex;flex-direction:column;min-width:0;flex:1}
 .coach-act-t b{font-weight:600;font-size:var(--fs-subhead)}
 .coach-act-t span{font-size:var(--fs-footnote);color:var(--label-2);overflow:hidden;text-overflow:ellipsis;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
@@ -360,7 +360,7 @@
 .as-card{display:flex;flex-direction:column;align-items:flex-start;gap:6px;min-height:104px;padding:14px 12px;border-radius:16px;background:var(--surface-2);border:1.5px solid transparent;color:var(--label);font:inherit;text-align:start;cursor:pointer;transition:transform 140ms cubic-bezier(.23,1,.32,1),border-color 160ms ease,background-color 160ms ease}
 .as-card:active{transform:scale(.97)}
 .as-card.on{border-color:var(--acc);background:var(--acc-soft)}
-.as-card:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.as-card:focus-visible{outline:2px solid var(--acc-ink);outline-offset:2px}
 .as-card-i{font-size:22px;line-height:1}
 .as-card-t{font-weight:700;font-size:var(--fs-body);letter-spacing:-.01em}
 .as-card-s{font-size:var(--fs-footnote);color:var(--label-2);line-height:1.3}
@@ -372,7 +372,7 @@
 .as-plan b{display:block;color:var(--label);font-size:var(--fs-body);margin-bottom:2px}
 .as-steps{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:12px}
 .as-steps li{display:flex;gap:12px;align-items:flex-start;line-height:1.4}
-.as-n{flex:none;display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:50%;background:var(--acc-soft);color:var(--acc);font-weight:700;font-size:var(--fs-footnote);font-variant-numeric:tabular-nums}
+.as-n{flex:none;display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:50%;background:var(--acc-soft);color:var(--acc-ink);font-weight:700;font-size:var(--fs-footnote);font-variant-numeric:tabular-nums}
 .as-btns{display:flex;gap:8px;flex-wrap:wrap}
 .as-status{display:flex;gap:10px;align-items:flex-start;padding:12px 14px;border-radius:12px;background:var(--surface-2);color:var(--label-2);font-size:var(--fs-footnote);line-height:1.4;transition:background-color 200ms ease}
 .as-status b{display:block;color:var(--label);font-size:var(--fs-body)}
