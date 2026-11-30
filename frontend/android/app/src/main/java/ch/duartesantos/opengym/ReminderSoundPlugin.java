@@ -110,7 +110,10 @@ public class ReminderSoundPlugin extends Plugin {
     }
 
     /** The WAV for a built-in tone or one's own, as a content:// address the System UI may read. */
-    private Uri soundFile(Context ctx, String tone) {
+    private Uri soundFile(Context ctx, String tone) { return soundUri(ctx, tone); }
+
+    /** The same sound for callers that are not this plugin (GymReminder's default channel). */
+    static Uri soundUri(Context ctx, String tone) {
         String name = ReminderSounds.fileName(tone);
         if (name == null) return null;
         File dir = new File(ctx.getFilesDir(), DIR);

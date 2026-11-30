@@ -52,7 +52,7 @@ export function buildRestAlert({ at, title, countdownTitle, totalSec, accent, so
   if (typeof at !== 'number' || !(at > now)) return null
   // Settings → Sound (#306): one of lib/sound.js REST_SOUNDS; without one, `classic` decides, as before.
   // 'u:<hash>': a sound of one's own (lib/user-sounds.js), which the native side plays from its file.
-  const kind = Object.hasOwn(REST_SOUNDS, tone) || /^u:[0-9a-f]{64}$/.test(tone || '') ? tone : classic === true ? 'classic' : 'chime'
+  const kind = Object.hasOwn(REST_SOUNDS, tone) || /^u:[0-9a-f]{64}$/.test(tone || '') ? tone : classic === true ? 'classic' : 'mygym'
   const totalMs = Math.max(1000, Math.round((totalSec > 0 ? totalSec : (at - now) / 1000) * 1000))
   const colors = accentColors(accent)
   return {
@@ -73,7 +73,7 @@ export function buildRestAlert({ at, title, countdownTitle, totalSec, accent, so
     sound: !!sound,
     // Settings → Sound: the native side plays the same end tone the page does (RestTone.java).
     // `tone` names it; `classic` stays for an app shell from before #306, which reads only that
-    // and plays the chime for every other pick.
+    // and plays MY GYM's own tone for every other pick.
     tone: kind,
     classic: kind === 'classic',
     vibrate: !!vibrate,
@@ -185,7 +185,7 @@ export function buzzAsAlarm(pattern) {
 // still resolves true, since the end was heard and the page's own chime must not stand in.
 export function toneNative(kind, { onSilent = false, at = 0 } = {}) {
   if (!MOBILE) return Promise.resolve(false)
-  const args = { kind: String(kind || 'chime'), onSilent: onSilent === true }
+  const args = { kind: String(kind || 'mygym'), onSilent: onSilent === true }
   if (Number.isFinite(at) && at > 0) args.at = Math.round(at)
   return restPlugin()
     .then(plugin => (plugin ? plugin.RestAlert.tone(args).then(() => true) : false))

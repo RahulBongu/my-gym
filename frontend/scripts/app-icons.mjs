@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /* The alternate home-screen icons (Settings → Look & Home → App icon), drawn from
  * src/lib/app-icon-variants.js and the dumbbell in resources/icon.svg. The default icon is the
- * supplied MY GYM artwork in resources/icongym.webp, baked into every native project and PWA icon.
+ * supplied MY GYM artwork in resources/appicon.webp, baked into every native project and PWA icon.
  *
  * The glyph is five rectangles, so this draws them itself (4x4 to 8x8 samples per pixel for the
  * edges) and writes the PNGs with node:zlib: no sharp or resvg to install, and the same bytes on

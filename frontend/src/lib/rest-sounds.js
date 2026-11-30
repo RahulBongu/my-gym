@@ -16,6 +16,9 @@ export const REST_SOUNDS = {
   whistle: { notes: [[1300, 0.16, 0, 2100], [1500, 0.42, 0.22, 2500]], peak: 0.7, hold: 0.55 },
   // three low, rising notes that melt into each other, for a quiet room or headphones
   soft: { notes: [[659, 0.4, 0], [784, 0.4, 0.2], [988, 0.8, 0.4]], peak: 0.3, hold: 0 },
+  // MY GYM's own reminder: a short neon spark, three bright notes that lift and stay.
+  // Not one of the phone's stock sounds, so the app is recognisable with the screen off.
+  mygym: { notes: [[988, 0.12, 0], [1319, 0.16, 0.14], [1760, 0.42, 0.32]], peak: 0.75, hold: 0.5, timbre: 'bright' },
 }
 export const REST_SOUND_IDS = Object.keys(REST_SOUNDS)
 
@@ -29,6 +32,6 @@ export const REST_SOUND_IDS = Object.keys(REST_SOUNDS)
 export function restSoundOf(S) {
   if (S?.classicChime === true) return 'classic'
   const k = S?.restSound
-  return Object.hasOwn(REST_SOUNDS, k) && k !== 'classic' ? k : 'chime'
+  return Object.hasOwn(REST_SOUNDS, k) && k !== 'classic' ? k : 'mygym'
 }
 

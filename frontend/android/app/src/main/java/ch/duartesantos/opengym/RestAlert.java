@@ -467,6 +467,7 @@ public final class RestAlert {
         Notification.Builder b = Build.VERSION.SDK_INT >= 26
                 ? new Notification.Builder(ctx, channelId)
                 : new Notification.Builder(ctx);
+        if (Build.VERSION.SDK_INT >= 26) b.setColorized(true);
         b.setSmallIcon(R.drawable.ic_stat_dumbbell)
                 .setContentTitle(title)
                 .setWhen(System.currentTimeMillis())

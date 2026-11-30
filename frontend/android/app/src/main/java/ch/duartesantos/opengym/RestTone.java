@@ -35,9 +35,11 @@ final class RestTone {
     private static final double[][] BEEP_NOTES = {{1760, 0.08, 0}, {1760, 0.08, 0.13}, {1760, 0.08, 0.4}, {1760, 0.08, 0.53}};
     private static final double[][] WHISTLE_NOTES = {{1300, 0.16, 0, 2100}, {1500, 0.42, 0.22, 2500}};
     private static final double[][] SOFT_NOTES = {{659, 0.4, 0}, {784, 0.4, 0.2}, {988, 0.8, 0.4}};
+    /** MY GYM's own spark, the default end-of-rest and reminder tone. */
+    private static final double[][] MYGYM_NOTES = {{988, 0.12, 0}, {1319, 0.16, 0.14}, {1760, 0.42, 0.32}};
 
     /** Every name Settings → Sound can hand over (lib/rest-sounds.js REST_SOUND_IDS). */
-    static final String[] KINDS = {"chime", "classic", "bell", "beep", "whistle", "soft"};
+    static final String[] KINDS = {"chime", "classic", "bell", "beep", "whistle", "soft", "mygym"};
 
     private RestTone() {}
 
@@ -104,6 +106,7 @@ final class RestTone {
             case "beep": return withTail(renderNotes(BEEP_NOTES, 0.8, 0.8, BRIGHT));
             case "whistle": return withTail(renderNotes(WHISTLE_NOTES, 0.7, 0.55, SINE));
             case "soft": return withTail(renderNotes(SOFT_NOTES, 0.3, 0, SINE));
+            case "mygym": return withTail(renderNotes(MYGYM_NOTES, 0.75, 0.5, BRIGHT));
             default: return withTail(renderChime());
         }
     }

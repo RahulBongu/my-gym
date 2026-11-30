@@ -717,7 +717,7 @@ it after every web-code change before building natively.
 
 ## App icons & splash screens
 
-The default launcher icon is the supplied MY GYM artwork in `frontend/resources/icongym.webp`.
+The default launcher icon is the supplied MY GYM artwork in `frontend/resources/appicon.webp`.
 It is trimmed to the dark rounded square and baked into the committed assets: `public/icon-180.png`,
 `public/icon-512.png`, `public/badge-96.png`, `public/app-icons/default.png`, the `AppIcon.appiconset`
 primary image on iOS, and the `ic_launcher*` PNGs in every Android `mipmap-*` folder. The alternate

@@ -77,22 +77,22 @@ describe('the sounds of one\'s own', () => {
     setSlot(s, 'hold', 'whistle')
     expect(toneFor(s, 'hold')).toBe('whistle')
     expect(slotSound(s, 'rest').name).toBe('Gong')
-    // Removed: the rest goes back to the chime, never to a sound that is gone.
+    // Removed: the rest goes back to MY GYM's own tone, never to a sound that is gone.
     removeSound(s, id)
-    expect(toneFor(s, 'rest')).toBe('chime')
+    expect(toneFor(s, 'rest')).toBe('mygym')
     expect(isUserTone('u:' + H)).toBe(true)
     expect(isUserTone('u:xyz')).toBe(false)
   })
 
   it('an unknown or stale choice plays the chime, as an older app would', () => {
-    expect(toneFor({ restSound: 'u:gone' }, 'rest')).toBe('chime')
-    expect(toneFor({ restSound: 'u:gone', sounds: [{ id: 'x', name: 'x', m: ref() }] }, 'rest')).toBe('chime')
+    expect(toneFor({ restSound: 'u:gone' }, 'rest')).toBe('mygym')
+    expect(toneFor({ restSound: 'u:gone', sounds: [{ id: 'x', name: 'x', m: ref() }] }, 'rest')).toBe('mygym')
   })
 
   it('the native alarm is told the file, and a made-up tone is not passed on', () => {
     const at = Date.now() + 60000
     expect(buildRestAlert({ at, tone: 'u:' + H }).tone).toBe('u:' + H)
-    expect(buildRestAlert({ at, tone: 'u:../../x' }).tone).toBe('chime')
+    expect(buildRestAlert({ at, tone: 'u:../../x' }).tone).toBe('mygym')
   })
 
   it('their files are kept and synced like photos, but only to a server that keeps sounds', () => {

@@ -7,7 +7,7 @@ vi.mock('@capacitor/core', () => ({
   registerPlugin: () => new Proxy({}, {
     get: (_, prop) => prop === 'then' ? undefined : async arg => {
       h.calls.push([prop, arg])
-      if (prop === 'channel') return { channelId: 'reminder-' + arg.kind + '-0000abcd' }
+      if (prop === 'channel') return { channelId: 'reminder-' + arg.kind + '-' + (arg.tone === 'mygym' ? '1111abcd' : '0000abcd') }
       if (prop === 'pick') return { uri: 'content://media/internal/audio/media/7', title: 'Tri-tone' }
       return {}
     },
@@ -27,7 +27,7 @@ beforeEach(async () => {
 describe('reminder sounds', () => {
   it('keeps only choices that still mean something', () => {
     const s = structuredClone(S0)
-    expect(m.reminderSoundOf(s, 'workout')).toBe(null)
+    expect(m.reminderSoundOf(s, 'workout')).toEqual({ tone: 'mygym' })
     m.setReminderSound(s, 'workout', { tone: 'bell' })
     m.setReminderSound(s, 'checkin', { tone: 'u:s1' })
     m.setReminderSound(s, 'gym', { tone: 'sys', uri: 'content://media/1', name: 'Ping' })
@@ -45,17 +45,18 @@ describe('reminder sounds', () => {
     const s = { ...structuredClone(S0), reminderSounds: { checkin: { tone: 'u:s1' }, workout: { tone: 'none' } } }
     expect(m.channelSpec(s, 'checkin')).toMatchObject({ kind: 'checkin', tone: 'u:' + HASH })
     expect(m.channelSpec(s, 'workout')).toMatchObject({ kind: 'workout', tone: 'none', name: 'Workout reminders' })
-    expect(m.channelSpec(s, 'gym')).toBe(null)
+    expect(m.channelSpec(s, 'gym')).toMatchObject({ kind: 'gym', tone: 'mygym' })
   })
 
-  it('makes a channel once per choice and resets a kind that went back to default', async () => {
+  it('makes a channel once per choice, with MY GYM as the default', async () => {
     const s = { reminderSounds: { workout: { tone: 'chime' } } }
     expect(await m.reminderChannel(s, 'workout')).toBe('reminder-workout-0000abcd')
     expect(await m.reminderChannel(s, 'workout')).toBe('reminder-workout-0000abcd')
     expect(h.calls.filter(c => c[0] === 'channel')).toHaveLength(1)
-    expect(await m.reminderChannel({}, 'workout')).toBe(null)
-    expect(await m.reminderChannel({}, 'workout')).toBe(null)
-    expect(h.calls.filter(c => c[0] === 'reset')).toEqual([['reset', { kind: 'workout' }]])
+    expect(await m.reminderChannel({}, 'workout')).toBe('reminder-workout-1111abcd')
+    expect(await m.reminderChannel({}, 'workout')).toBe('reminder-workout-1111abcd')
+    expect(h.calls.filter(c => c[0] === 'channel')).toHaveLength(2)
+    expect(h.calls.filter(c => c[0] === 'reset')).toEqual([])
     expect(await m.pickPhoneSound()).toEqual({ uri: 'content://media/internal/audio/media/7', name: 'Tri-tone' })
   })
 

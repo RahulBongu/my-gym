@@ -49,11 +49,11 @@ describe('buildRestAlert', () => {
 
   // #306: more sounds to pick from. `tone` names the one; `classic` stays for an older app shell.
   it('names the picked sound for the native side, with classic set for the classic beeps only', () => {
-    expect(buildRestAlert({ at: now + 1000, now })).toMatchObject({ tone: 'chime', classic: false })
+    expect(buildRestAlert({ at: now + 1000, now })).toMatchObject({ tone: 'mygym', classic: false })
     expect(buildRestAlert({ at: now + 1000, tone: 'bell', now })).toMatchObject({ tone: 'bell', classic: false })
     expect(buildRestAlert({ at: now + 1000, tone: 'classic', now })).toMatchObject({ tone: 'classic', classic: true })
     expect(buildRestAlert({ at: now + 1000, classic: true, now })).toMatchObject({ tone: 'classic', classic: true })
-    for (const junk of ['kazoo', 'constructor', 7]) expect(buildRestAlert({ at: now + 1000, tone: junk, now }).tone).toBe('chime')
+    for (const junk of ['kazoo', 'constructor', 7]) expect(buildRestAlert({ at: now + 1000, tone: junk, now }).tone).toBe('mygym')
   })
 
   // A channel keeps the vibration it was created with, so Vibrate off cannot switch 'rest-over'

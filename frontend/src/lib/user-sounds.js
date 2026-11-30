@@ -64,7 +64,7 @@ export function addSound (s, { name, m }, id = 's' + Date.now().toString(36) + M
 /** Takes a sound out of a store draft; a slot that used it goes back to the chime. */
 export function removeSound (s, id) {
   s.sounds = (Array.isArray(s.sounds) ? s.sounds : []).filter(e => e?.id !== id)
-  for (const k of Object.values(SLOT_KEY)) if (s[k] === 'u:' + id) s[k] = k === 'restSound' ? 'chime' : undefined
+  for (const k of Object.values(SLOT_KEY)) if (s[k] === 'u:' + id) s[k] = k === 'restSound' ? 'mygym' : undefined
   if (s.holdSound === undefined) delete s.holdSound
   // A kind of rest that used it goes back to following the rest's sound.
   if (s.restSoundByKind && typeof s.restSoundByKind === 'object') {

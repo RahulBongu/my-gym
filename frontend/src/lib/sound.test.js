@@ -373,7 +373,7 @@ describe('the end-of-rest sounds (Settings → Sound)', () => {
   }
 
   it('offers the chime, the classic beeps and four more, each sounding different', () => {
-    expect(sound.REST_SOUND_IDS).toEqual(['chime', 'classic', 'bell', 'beep', 'whistle', 'soft'])
+    expect(sound.REST_SOUND_IDS).toEqual(['chime', 'classic', 'bell', 'beep', 'whistle', 'soft', 'mygym'])
     const shapes = new Set()
     for (const id of sound.REST_SOUND_IDS) {
       fresh()
@@ -414,15 +414,15 @@ describe('the end-of-rest sounds (Settings → Sound)', () => {
   })
 
   it('reads the profile\'s pick, with the old classic switch and an older app\'s later choice', () => {
-    expect(sound.restSoundOf({})).toBe('chime')
-    expect(sound.restSoundOf(undefined)).toBe('chime')
+    expect(sound.restSoundOf({})).toBe('mygym')
+    expect(sound.restSoundOf(undefined)).toBe('mygym')
     expect(sound.restSoundOf({ restSound: 'bell' })).toBe('bell')
-    expect(sound.restSoundOf({ restSound: 'kazoo' })).toBe('chime')
+    expect(sound.restSoundOf({ restSound: 'kazoo' })).toBe('mygym')
     expect(sound.restSoundOf({ classicChime: true })).toBe('classic')
     // an older app switched to Classic after this one picked the bell: classic it is
     expect(sound.restSoundOf({ restSound: 'bell', classicChime: true })).toBe('classic')
     // an older app switched Classic off again: back to the chime, not classic
-    expect(sound.restSoundOf({ restSound: 'classic', classicChime: false })).toBe('chime')
+    expect(sound.restSoundOf({ restSound: 'classic', classicChime: false })).toBe('mygym')
   })
 })
 

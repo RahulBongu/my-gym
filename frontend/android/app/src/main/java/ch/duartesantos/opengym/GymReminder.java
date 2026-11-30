@@ -10,7 +10,9 @@ import android.content.Intent;
 import android.content.SharedPreferences;
 import android.content.pm.PackageManager;
 import android.location.LocationManager;
+import android.media.AudioAttributes;
 import android.net.ConnectivityManager;
+import android.net.Uri;
 import android.net.Network;
 import android.net.NetworkCapabilities;
 import android.os.Build;
@@ -258,14 +260,13 @@ final class GymReminder {
         GymReminderPlugin.leftNow(now);
         NotificationManager nm = (NotificationManager) ctx.getSystemService(Context.NOTIFICATION_SERVICE);
         if (nm == null || !nm.areNotificationsEnabled()) return;
-        if (Build.VERSION.SDK_INT >= 26 && nm.getNotificationChannel(CHANNEL_ID) == null) {
-            String name = st.optString("channel", "");
-            nm.createNotificationChannel(new NotificationChannel(CHANNEL_ID, name.isEmpty() ? "Gym reminder" : name, NotificationManager.IMPORTANCE_DEFAULT));
-        }
+        if (Build.VERSION.SDK_INT >= 26) ensureDefaultChannel(ctx, nm, st.optString("channel", ""));
         String title = st.optString("leftTitle", "");
         String body = st.optString("leftBody", "");
         Notification.Builder b = Build.VERSION.SDK_INT >= 26 ? new Notification.Builder(ctx, CHANNEL_ID) : new Notification.Builder(ctx);
+        if (Build.VERSION.SDK_INT >= 26) b.setColorized(true);
         b.setSmallIcon(R.drawable.ic_stat_dumbbell)
+                .setColor(0xFFD4FF00)
                 .setContentTitle(title.isEmpty() ? "Looks like you left the gym" : title)
                 .setContentText(body)
                 .setStyle(new Notification.BigTextStyle().bigText(body))
@@ -515,6 +516,24 @@ final class GymReminder {
         }
     }
 
+    /** The gym reminder's own channel, with MY GYM's own chime instead of the phone's stock sound. */
+    private static void ensureDefaultChannel(Context ctx, NotificationManager nm, String name) {
+        NotificationChannel old = nm.getNotificationChannel(CHANNEL_ID);
+        // A channel's sound cannot be changed: a build from before this sound gets a fresh one.
+        if (old != null && old.getSound() == null) { nm.deleteNotificationChannel(CHANNEL_ID); old = null; }
+        if (old != null) return;
+        NotificationChannel ch = new NotificationChannel(CHANNEL_ID, name.isEmpty() ? "Gym reminder" : name, NotificationManager.IMPORTANCE_DEFAULT);
+        Uri sound = ReminderSoundPlugin.soundUri(ctx, "mygym");
+        AudioAttributes attrs = new AudioAttributes.Builder()
+                .setUsage(AudioAttributes.USAGE_NOTIFICATION)
+                .setContentType(AudioAttributes.CONTENT_TYPE_SONIFICATION)
+                .build();
+        ch.setSound(sound, sound == null ? null : attrs);
+        ch.enableVibration(true);
+        ch.setLockscreenVisibility(Notification.VISIBILITY_PUBLIC);
+        nm.createNotificationChannel(ch);
+    }
+
     /**
      * `soundChannel`: the channel Settings → Reminders → Sounds made for the gym reminder
      * (ReminderSoundPlugin), when one was picked and it still exists; otherwise the gym reminder's
@@ -526,15 +545,14 @@ final class GymReminder {
         String channelId = CHANNEL_ID;
         if (Build.VERSION.SDK_INT >= 26 && ReminderSounds.ofKind(soundChannel, "gym") && nm.getNotificationChannel(soundChannel) != null) {
             channelId = soundChannel;
-        } else if (Build.VERSION.SDK_INT >= 26 && nm.getNotificationChannel(CHANNEL_ID) == null) {
-            NotificationChannel ch = new NotificationChannel(CHANNEL_ID, channelName.isEmpty() ? "Gym reminder" : channelName, NotificationManager.IMPORTANCE_DEFAULT);
-            nm.createNotificationChannel(ch);
-        }
+        } else if (Build.VERSION.SDK_INT >= 26) ensureDefaultChannel(ctx, nm, channelName);
         Intent open = new Intent(ctx, MainActivity.class).setAction(actionOpen(ctx));
         open.setFlags(Intent.FLAG_ACTIVITY_SINGLE_TOP | Intent.FLAG_ACTIVITY_CLEAR_TOP | Intent.FLAG_ACTIVITY_NEW_TASK);
         PendingIntent tap = PendingIntent.getActivity(ctx, NOTIFICATION_ID, open, PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
         Notification.Builder b = Build.VERSION.SDK_INT >= 26 ? new Notification.Builder(ctx, channelId) : new Notification.Builder(ctx);
+        if (Build.VERSION.SDK_INT >= 26) b.setColorized(true);
         b.setSmallIcon(R.drawable.ic_stat_dumbbell)
+                .setColor(0xFFD4FF00)
                 .setContentTitle(title)
                 .setContentText(body)
                 .setStyle(new Notification.BigTextStyle().bigText(body))

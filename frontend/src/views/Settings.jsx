@@ -1515,7 +1515,7 @@ const EFFORT_TYPICAL = 2
 // Settings → Sound (#306): every end-of-rest sound, each played as it is picked so you hear it
 // before the next rest does. The sheet stays open for the next one; Done closes it. Stored as
 // S.restSound, with S.classicChime kept for an app from before (lib/rest-sounds.js restSoundOf).
-const REST_SOUND_LABEL = { chime: 'Chime (louder)', classic: 'Classic beeps', bell: 'Bell', beep: 'Beep-beep', whistle: 'Whistle', soft: 'Soft' }
+const REST_SOUND_LABEL = { chime: 'Chime (louder)', classic: 'Classic beeps', bell: 'Bell', beep: 'Beep-beep', whistle: 'Whistle', soft: 'Soft', mygym: 'MY GYM' }
 const REST_SOUND_HINT = {
   classic: 'The quieter three-beep sound from before 1.3.9, instead of the louder chime.',
   bell: 'Ding-dong. Rest is over, class is in.',
@@ -1569,7 +1569,7 @@ const REST_KIND_COPY = {
 }
 const soundName = (S, id) => {
   if (typeof id === 'string' && id.startsWith('u:')) return soundsOf(S).find(e => 'u:' + e.id === id)?.name || t('Sound')
-  return t(REST_SOUND_LABEL[id] || 'Chime (louder)')
+  return t(REST_SOUND_LABEL[id] || 'MY GYM')
 }
 const playChoice = (S, id) => {
   unlock(true)

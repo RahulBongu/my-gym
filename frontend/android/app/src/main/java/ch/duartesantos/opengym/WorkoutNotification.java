@@ -178,7 +178,7 @@ final class WorkoutNotification {
                 .setColor(accent)
                 .setLocalOnly(true)
                 .setContentIntent(openWorkout(ctx));
-        if (Build.VERSION.SDK_INT >= 26) b.setOnlyAlertOnce(true);
+        if (Build.VERSION.SDK_INT >= 26) { b.setOnlyAlertOnce(true); b.setColorized(true); }
         if (Build.VERSION.SDK_INT >= 31) b.setForegroundServiceBehavior(Notification.FOREGROUND_SERVICE_IMMEDIATE);
         if (Build.VERSION.SDK_INT >= 36) {
             Bundle extra = new Bundle();
@@ -207,7 +207,7 @@ final class WorkoutNotification {
         if (Build.VERSION.SDK_INT >= 36) {
             List<Notification.ProgressStyle.Segment> seg = new ArrayList<>();
             seg.add(new Notification.ProgressStyle.Segment(total).setColor(accent));
-            b.setStyle(new Notification.ProgressStyle().setProgressSegments(seg).setProgress(Math.min(done, total)).setStyledByProgress(true));
+            b.setStyle(new Notification.ProgressStyle().setProgressSegments(seg).setProgress(Math.min(done, total)).setStyledByProgress(false));
         } else {
             b.setProgress(total, Math.min(done, total), false);
         }
@@ -399,7 +399,7 @@ final class WorkoutNotification {
         if (Build.VERSION.SDK_INT >= 36) {
             List<Notification.ProgressStyle.Segment> seg = new ArrayList<>();
             seg.add(new Notification.ProgressStyle.Segment(total).setColor(accent));
-            b.setStyle(new Notification.ProgressStyle().setProgressSegments(seg).setProgress(Math.min(gone, total)).setStyledByProgress(true));
+            b.setStyle(new Notification.ProgressStyle().setProgressSegments(seg).setProgress(Math.min(gone, total)).setStyledByProgress(false));
         } else {
             b.setProgress(total, Math.min(gone, total), false);
         }

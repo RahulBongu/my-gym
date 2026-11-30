@@ -202,9 +202,9 @@ describe('Settings — vibrate', () => {
 })
 
 describe('Settings — which sound', () => {
-  it('shows the chime by default and Classic beeps for classicChime, only while sound is on', () => {
+  it('shows MY GYM by default and Classic beeps for classicChime, only while sound is on', () => {
     mount()
-    expect(rowTitled('Sound').querySelector('.lrow-v').textContent).toBe('Chime (louder)')
+    expect(rowTitled('Sound').querySelector('.lrow-v').textContent).toBe('MY GYM')
     mocks.S.classicChime = true
     mount()
     expect(rowTitled('Sound').querySelector('.lrow-v').textContent).toBe('Classic beeps')
@@ -228,10 +228,10 @@ describe('Settings — which sound', () => {
     // the mocked store does not re-render on its own: render again to read the new tick
     const render = () => act(() => root.render(<RestSoundSheet close={close} />))
     render()
-    expect([...host.querySelectorAll('.lrow-t')].map(e => e.textContent)).toEqual(['Chime (louder)', 'Classic beeps', 'Bell', 'Beep-beep', 'Whistle', 'Soft', 'Add a sound',   // and a sound of your own (v1.4.5)
+    expect([...host.querySelectorAll('.lrow-t')].map(e => e.textContent)).toEqual(['Chime (louder)', 'Classic beeps', 'Bell', 'Beep-beep', 'Whistle', 'Soft', 'MY GYM', 'Add a sound',   // and a sound of your own (v1.4.5)
       // and one for each kind of rest (#165)
       'After a warm-up set', 'Between working sets', 'Between superset rounds', 'Before the next exercise'])
-    expect(rowTitled('Chime (louder)').querySelector('.lrow-k')).toBeTruthy()
+    expect(rowTitled('MY GYM').querySelector('.lrow-k')).toBeTruthy()
 
     act(() => { rowTitled('Bell').click() })
     expect(mocks.S).toMatchObject({ restSound: 'bell', classicChime: false })
@@ -239,7 +239,7 @@ describe('Settings — which sound', () => {
     expect(unlock).toHaveBeenCalled()
     render()
     expect(rowTitled('Bell').querySelector('.lrow-k')).toBeTruthy()
-    expect(rowTitled('Chime (louder)').querySelector('.lrow-k')).toBeNull()
+    expect(rowTitled('MY GYM').querySelector('.lrow-k')).toBeNull()
     expect(close).not.toHaveBeenCalled()
 
     // Classic keeps the old switch in step, so an app from before #306 plays it too
@@ -258,13 +258,13 @@ describe('Settings — which sound', () => {
     const close = vi.fn()
     const render = () => act(() => root.render(<RestKindSheet kind="exercise" close={close} />))
     render()
-    expect(rowTitled('Same as the rest (Chime (louder))').querySelector('.lrow-k')).toBeTruthy()
+    expect(rowTitled('Same as the rest (MY GYM)').querySelector('.lrow-k')).toBeTruthy()
     act(() => { rowTitled('Whistle').click() })
     expect(mocks.S.restSoundByKind).toEqual({ exercise: 'whistle' })
     expect(chime).toHaveBeenLastCalledWith(true, 'whistle')
     render()
     expect(rowTitled('Whistle').querySelector('.lrow-k')).toBeTruthy()
-    act(() => { rowTitled('Same as the rest (Chime (louder))').click() })
+    act(() => { rowTitled('Same as the rest (MY GYM)').click() })
     expect('restSoundByKind' in mocks.S).toBe(false)
   })
 })

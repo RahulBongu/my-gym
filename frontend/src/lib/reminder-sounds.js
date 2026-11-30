@@ -24,11 +24,11 @@ import { t } from './i18n-core.js'
 export const REMINDER_KINDS = ['workout', 'checkin', 'gym']
 const isMap = v => !!v && typeof v === 'object' && !Array.isArray(v)
 
-/** What `kind` is set to, cleaned: one of the shapes above, or null for the phone's default. */
+/** What `kind` is set to, cleaned: one of the shapes above, or MY GYM's own tone by default. */
 export function reminderSoundOf(S, kind) {
   if (!REMINDER_KINDS.includes(kind)) return null
   const v = isMap(S?.reminderSounds) ? S.reminderSounds[kind] : null
-  if (!isMap(v) || typeof v.tone !== 'string') return null
+  if (!isMap(v) || typeof v.tone !== 'string') return { tone: 'mygym' }
   if (v.tone === 'none') return { tone: 'none' }
   if (v.tone === 'sys') return typeof v.uri === 'string' && /^(content|android\.resource|file):\/\//.test(v.uri) ? { tone: 'sys', uri: v.uri, name: String(v.name || '').slice(0, 80) } : null
   if (v.tone.startsWith('u:')) return soundsOf(S).some(e => 'u:' + e.id === v.tone) ? { tone: v.tone } : null
