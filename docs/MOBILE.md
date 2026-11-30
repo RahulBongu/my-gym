@@ -717,19 +717,21 @@ it after every web-code change before building natively.
 
 ## App icons & splash screens
 
-`frontend/resources/icon.svg` is the 1024×1024 source (the app's dumbbell glyph on the
-app background). Generate all platform assets from it on a machine with the tooling:
+The default launcher icon is the supplied MY GYM artwork in `frontend/resources/icongym.webp`.
+It is trimmed to the dark rounded square and baked into the committed assets: `public/icon-180.png`,
+`public/icon-512.png`, `public/badge-96.png`, `public/app-icons/default.png`, the `AppIcon.appiconset`
+primary image on iOS, and the `ic_launcher*` PNGs in every Android `mipmap-*` folder. The alternate
+icons below still come from `frontend/resources/icon.svg` (the app's dumbbell glyph on the
+app background); generate the splash screens from it on a machine with the tooling:
 
 ```sh
 cd frontend
-npx @capacitor/assets@3.0.5 generate --iconBackgroundColor '#0c0e12' --splashBackgroundColor '#0c0e12'
+npx @capacitor/assets@3.0.5 generate --splashBackgroundColor '#0c0e12'
 ```
 
 The generator is not a dependency of the app (it pulls in an old Capacitor CLI and sharp),
-so `npx` fetches it for that one run.
-
-(If the generator won't take the SVG directly, export it to `resources/icon.png` at
-1024×1024 first; any image tool can do it.)
+so `npx` fetches it for that one run. Do not run it with `--icon*`: it would overwrite the
+MY GYM launcher icons with the old glyph.
 
 The alternate icons people can pick in Settings → Look & Home → App icon are not made by that
 generator. `node scripts/app-icons.mjs` draws them from the list in

@@ -16,8 +16,22 @@ const num = v => (typeof v === 'number' && Number.isFinite(v) ? v : 0)
 /** Whether this workout is paused. Only a live one can be: not a past workout logged or edited. */
 export const isPaused = A => !!A && num(A.pausedAt) > 0
 
-/** Whether this workout can be paused at all: running live, with a start. */
-export const canPause = A => !!A && !A.backfill && A.editingWorkoutId == null && num(A.start) > 0
+/** Whether this live workout is waiting for its Start tap. Its clock has not begun. */
+export const awaitingStart = A => !!A && !A.backfill && A.editingWorkoutId == null && A.awaitStart === true
+
+/** Whether the clock has begun (it may be paused since). A waiting workout has not. */
+export const clockStarted = A => !!A && !awaitingStart(A) && num(A.start) > 0
+
+/** Begin the workout clock at `now`, clearing the wait. Mutates and returns `A`. */
+export function startWorkoutClock(A, now = Date.now()) {
+  if (!A || !awaitingStart(A)) return A
+  A.start = now
+  delete A.awaitStart
+  return A
+}
+
+/** Whether this workout can be paused at all: started, running live, with a start. */
+export const canPause = A => clockStarted(A) && !A.backfill && A.editingWorkoutId == null
 
 /** The workout paused at `now`; unchanged if it cannot be or already is. Mutates and returns `A`. */
 export function pauseWorkout(A, now = Date.now()) {
@@ -39,7 +53,7 @@ export function resumeWorkout(A, now = Date.now()) {
 
 /** How long the workout has run at `now`, its pauses left out (ms). */
 export const elapsedMs = (A, now = Date.now()) =>
-  !A || !(num(A.start) > 0) ? 0 : Math.max(0, (isPaused(A) ? num(A.pausedAt) : now) - num(A.start))
+  !clockStarted(A) ? 0 : Math.max(0, (isPaused(A) ? num(A.pausedAt) : now) - num(A.start))
 
 /** When a workout finished at `end` stopped: at its pause, if it was paused. */
 export const stopAt = (A, end) => (isPaused(A) ? Math.min(end, num(A.pausedAt)) : end)

@@ -1,7 +1,7 @@
 // #976: a paused workout's clock stands still, the pause is not counted in its length, it
 // survives a reload (it lives in S.active), and finishing while paused ends it at the pause.
 import { describe, expect, it } from 'vitest'
-import { isPaused, canPause, pauseWorkout, resumeWorkout, elapsedMs, stopAt, pauseSpans, pausedBetween } from './workout-pause.js'
+import { isPaused, canPause, awaitingStart, clockStarted, startWorkoutClock, pauseWorkout, resumeWorkout, elapsedMs, stopAt, pauseSpans, pausedBetween } from './workout-pause.js'
 import { buildCompletedWorkout, sessionEnd } from './finish-workout.js'
 
 const live = () => ({ id: 'a', d: '2026-11-03', start: 1_000_000, cur: 0, entries: [] })
@@ -36,6 +36,22 @@ describe('pausing a workout (#976)', () => {
     const w = buildCompletedWorkout(A, { end })
     expect((w.end - w.start) / MIN).toBe(20)   // 60 on the clock, 40 of it paused
     expect(w.pauses).toBeUndefined()           // live bookkeeping, not part of the saved workout
+  })
+  it('waits for Start instead of running from the moment the workout is built', () => {
+    const A = { ...live(), awaitStart: true }
+    expect(awaitingStart(A)).toBe(true)
+    expect(clockStarted(A)).toBe(false)
+    expect(elapsedMs(A, 9_999_999)).toBe(0)
+    expect(canPause(A)).toBe(false)
+    pauseWorkout(A, 2_000_000)
+    expect(isPaused(A)).toBe(false)
+    startWorkoutClock(A, 3_000_000)
+    expect(awaitingStart(A)).toBe(false)
+    expect(A.start).toBe(3_000_000)
+    expect(elapsedMs(A, 3_070_000)).toBe(70_000)
+    expect(canPause(A)).toBe(true)
+    // Existing sessions without the marker were already started.
+    expect(clockStarted(live())).toBe(true)
   })
   it('only pauses a live workout', () => {
     expect(canPause({ ...live(), backfill: { durationMin: 60 } })).toBe(false)

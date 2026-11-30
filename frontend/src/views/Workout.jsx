@@ -74,7 +74,7 @@ import { nextOpenSet, workoutKeyAction } from '../lib/workout-keys.js'
 import { MUSCLE_NAME } from '../lib/muscles.js'
 import FocusView from './FocusView.jsx'
 import { startOrPreview } from '../components/StartSheets.jsx'
-import { isPaused, canPause, pauseWorkout, resumeWorkout } from '../lib/workout-pause.js'
+import { isPaused, canPause, awaitingStart, pauseWorkout, resumeWorkout, startWorkoutClock } from '../lib/workout-pause.js'
 import { SeasonDeco } from '../components/Seasonal.jsx'
 import { entryDbLoad, bellsIn, ownedWeightsFor, stepOwned } from '../lib/dumbbells.js'
 import { sessionGymView, gymsOf, activeGym, gymLabel, switchGym, reRoundOpenSets } from '../lib/gym-inventory.js'
@@ -1278,6 +1278,7 @@ function ActiveWorkout() {
   const A = S.active
   const editing = !!A.editingWorkoutId
   const paused = isPaused(A)
+  const notStarted = awaitingStart(A)
   // Paused here, by a reload of a paused workout or on another device (#976): the timers hold too.
   useEffect(() => { if (paused) useUI.getState().pauseAuto() }, [paused])
   // A past workout has no rest to time — the sets were done days ago. The work timer for
@@ -2119,6 +2120,8 @@ function ActiveWorkout() {
     // This tap may be the only one before the hold's countdown beeps (a timed first exercise):
     // get the audio context running while it still counts as a gesture (iOS, #152).
     unlock(S.sound)
+    // Starting a hold is starting the workout, whether it came from the play button or a key.
+    update(s => { if (s.active) startWorkoutClock(s.active) })
     // How long to hold: the row's own seconds, unless it is carrying a plan from a hold that was
     // displaced before it finished. `sec` on a timed row is both the plan and the log, so writing
     // what a part-held set managed would otherwise become the next hold's target — 3 seconds of a
@@ -2244,6 +2247,9 @@ function ActiveWorkout() {
       // A finished row has no use for a plan set aside by a hold that did not finish.
       if (checked && e.sets[i].planSec != null) delete e.sets[i].planSec
       if (e.sets[i].done && !editing) {
+        // Logging actual work is a start too: someone who went straight to the first set has
+        // begun, so the clock runs from that tap rather than waiting on the button.
+        if (awaitingStart(s.active)) startWorkoutClock(s.active)
         // A set logged while paused (#976): you are back, and so is the clock.
         if (isPaused(s.active)) resumeWorkout(s.active)
         if (!quiet) { beep(S.sound, 1040, 0.12); vibrate(30) }
@@ -2722,7 +2728,7 @@ function ActiveWorkout() {
       {editing
         ? <button className="iconbtn" aria-label={t('Close editor')} title={t('Close editor')} onClick={() => exitWorkoutEdit()}><Icon name="xmark" /></button>
         : <button className="iconbtn" aria-label={t('Minimize')} title={t('Minimize')} onClick={() => nav('/home')}><Icon name="chevronDown" /></button>}
-      <div className="whdr-mid"><div className="whdr-name">{A.name}</div><div className="sub">{(A.backfill || editing) ? fmtDate(A.d, true) : <>{paused && <span className="whdr-paused">{t('Paused')} </span>}<Elapsed start={A.start} pausedAt={A.pausedAt} /></>} · {t('{0} sets', done + '/' + total)}{!(A.backfill || editing) && isOn(S, 'health') && <LiveHeartRate />}</div>{gymShown && (gymSwitchable
+      <div className="whdr-mid"><div className="whdr-name">{A.name}</div><div className="sub">{(A.backfill || editing) ? fmtDate(A.d, true) : <>{paused && <span className="whdr-paused">{t('Paused')} </span>}{notStarted ? '0:00' : <Elapsed start={A.start} pausedAt={A.pausedAt} />}</>} · {t('{0} sets', done + '/' + total)}{!(A.backfill || editing) && isOn(S, 'health') && <LiveHeartRate />}</div>{gymShown && (gymSwitchable
         ? <button type="button" className="whdr-gym" onClick={openGymMenu} aria-label={t('Gym: {0}', gymShown)}><Icon name="house" />{gymShown}</button>
         : <span className="whdr-gym"><Icon name="house" />{gymShown}</span>)}</div>
       {!chipRow && sessionMap}
@@ -2742,7 +2748,7 @@ function ActiveWorkout() {
     {listMode && chipRow}
     </div>
     {/* Paused (#976): said plainly, with the one thing to do about it. Set a set done and it resumes too. */}
-    {paused && <div className="wpause" role="status">
+    {paused && !notStarted && <div className="wpause" role="status">
       <span className="wpause-i" aria-hidden="true"><Icon name="pause" /></span>
       <div className="wpause-m"><div className="wpause-t">{t('Workout paused')}</div>
         <div className="small muted">{t('The clock and the rest wait for you.')}</div></div>

@@ -29,7 +29,9 @@ const LISTS = {
 }
 // Not content: the stamps and the revision say when, not what (`deleted` and `edited` go with a
 // change the lists or the rest already count); the running workout never syncs.
-const NOT_CONTENT = new Set(['_ts', '_rev', 'active', 'deleted', 'edited', ...Object.values(LISTS).map(([f]) => f)])
+// `mediaFullDefault` is a one-time migration marker, not something the server keeps: like a
+// stamp, it says the device has seen the full-size-media default, not what the athlete logged.
+const NOT_CONTENT = new Set(['_ts', '_rev', 'active', 'deleted', 'edited', 'mediaFullDefault', ...Object.values(LISTS).map(([f]) => f)])
 
 /** A fingerprint of `S`: per-entry hashes of the counted lists, one hash (`s`) for the rest. */
 export function syncFingerprint(S) {

@@ -29,6 +29,14 @@ beforeEach(() => {
 })
 
 describe('beginWorkout with a routine-id list', () => {
+  it('waits for Start on the phone, but not when the watch began the session', () => {
+    act(() => beginWorkout(['strength'], null))
+    expect(useStore.getState().S.active.awaitStart).toBe(true)
+    install([{ id: 'strength', name: 'Strength', ex: [{ id: ids[0], sets: 1, reps: 5, weight: 60 }] }])
+    act(() => beginWorkout(['strength'], null, { id: 'watch', start: 1_000_000 }))
+    expect(useStore.getState().S.active.awaitStart).toBeUndefined()
+  })
+
   it('concatenates the routines’ entries in order, stamps rid, derives the name', () => {
     act(() => beginWorkout(['strength', 'core'], null))
     const a = useStore.getState().S.active

@@ -1,5 +1,4 @@
 import { tempoSheet } from './components/Tempo.jsx'
-import Kairo from './components/Kairo.jsx'
 import { useCircuit } from './store/useCircuit.js'
 import { CircuitResults } from './components/CircuitCard.jsx'
 import { normalizeTempo, repSec } from './lib/tempo.js'
@@ -4042,6 +4041,9 @@ export function beginWorkout(routineIds, bw, { id = null, start = null, lead = n
   update(s => {
     s.active = {
       id: id || uid(), d: id && start ? isoOf(new Date(startAt)) : todayISO(), start: startAt,
+      // A session opened on the phone waits for its Start tap before the clock runs. One the watch
+      // began (its own `start`) is already going, since the tapping was done there.
+      ...(Number.isFinite(start) && start > 0 ? {} : { awaitStart: true }),
       // A session tracks its routines as a list; per-entry `rid` carries which one each
       // exercise came from. No top-level `excludeFromProgression` — per-entry `noProg` does it.
       routineIds: rids,
@@ -4079,7 +4081,7 @@ export function repeatWorkout(w, close) {
     if (S().active) { toast(t('Finish the current workout first.')); return }
     update(s => {
       s.active = {
-        id: uid(), d: todayISO(), start: Date.now(), routineIds: [],
+        id: uid(), d: todayISO(), start: Date.now(), awaitStart: true, routineIds: [],
         name: w.name || t('Freestyle'), bw: bw || null, cur: 0, entries,
         workoutView: s.workoutView || 'cards',
       }
@@ -4106,7 +4108,7 @@ export function startBuiltSession(cfgs, name, close) {
     const entries = cfgs.map(c => ({ id: c.id, ...buildSessionEntry(now, c.id, c, null) }))
     update(s => {
       s.active = {
-        id: uid(), d: todayISO(), start: Date.now(), routineIds: [],
+        id: uid(), d: todayISO(), start: Date.now(), awaitStart: true, routineIds: [],
         name: name || t('Freestyle'), bw: bw || null, cur: 0, entries,
         workoutView: s.workoutView || 'cards',
       }
@@ -4692,13 +4694,9 @@ function FinishSummary({ w, prs, e1prs = [], additions = [], close }) {
   return <div style={{ textAlign: 'center', padding: '8px 0' }}>
     {/* Sticky, so the summary can be left from the top however far it has been scrolled. */}
     <div className="fin-x"><button type="button" className="iconbtn" aria-label={t('Close')} onClick={() => closeThenNav(close, '/home')}><Icon name="xmark" /></button></div>
-    <div style={{ display: 'flex', justifyContent: 'center', margin: '8px 0 12px' }}>
-      <Kairo
-        pose={isPr ? "celebrate" : "trophy"}
-        size="lg"
-        message={isPr ? t('Incredible work! You crushed a new PR today!') : t('Session complete! Consistency is what builds champions.')}
-        tag={isPr ? t('Kairo PR Celebration') : t('Kairo Victory')}
-      />
+    <div className="fin-mygy">
+      <img src="app-icons/default.png" alt={isPr ? t('Kairo PR Celebration') : t('Kairo Victory')} width="88" height="88" draggable="false" />
+      <div className="fin-mygy-msg">{isPr ? t('Incredible work! You crushed a new PR today!') : t('Session complete! Consistency is what builds champions.')}</div>
     </div>
     <h3 style={{ margin: '8px 0' }}>{t('Workout complete!')}</h3>
     <AutoEndedNote w={w} />

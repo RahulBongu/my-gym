@@ -25,14 +25,23 @@ describe('weigh-in default', () => {
 })
 
 describe('exercise animations default', () => {
-  it('a fresh profile starts with Small animations, the thumbnail on the workout screen', () => {
-    expect(freshState().gifSize).toBe('mini')
+  it('a fresh profile starts with the full clip, not the thumbnail', () => {
+    expect(freshState().gifSize).toBe('full')
+    expect(freshState().mediaFullDefault).toBe(true)
   })
 
   it('DEF keeps Full, so an existing profile without the key is not changed under it', () => {
     expect(DEF.gifSize).toBe('full')
     const S = restoredStateFor({ workouts: [], routines: [], bodyweight: [], customEx: [] }, { workouts: [{ id: 'w1' }], routines: [] })
     expect(S.gifSize).toBe('full')
+    expect(S.mediaFullDefault).toBe(true)
+  })
+
+  it('upgrades a profile seeded with Small once, but keeps a Small chosen afterwards', () => {
+    const old = { workouts: [{ id: 'w1' }], routines: [], gifSize: 'mini' }
+    expect(restoredStateFor({ workouts: [], routines: [], bodyweight: [], customEx: [] }, old).gifSize).toBe('full')
+    const chosen = { ...old, mediaFullDefault: true }
+    expect(restoredStateFor({ workouts: [], routines: [], bodyweight: [], customEx: [] }, chosen).gifSize).toBe('mini')
   })
 })
 
@@ -42,12 +51,12 @@ describe('starting over', () => {
   const old = () => ({ ...JSON.parse(JSON.stringify(DEF)), lang: 'de', weighIn: true, gifSize: 'full', resetAt: 5, resetIds: { workouts: ['w-old'] }, workouts: [{ id: 'w1', d: '2026-09-01', entries: [] }] })
   afterEach(() => { localStorage.clear(); useStore.setState({ S: JSON.parse(JSON.stringify(DEF)), user: null, ready: false }) })
 
-  it('Reset everything gives weigh-in off and small animations, in the same language', async () => {
+  it('Reset everything gives weigh-in off and full animations, in the same language', async () => {
     useStore.setState({ S: old(), user: null })
     await useStore.getState().resetEverything()
     const S = useStore.getState().S
     expect(S.weighIn).toBe(false)
-    expect(S.gifSize).toBe('mini')
+    expect(S.gifSize).toBe('full')
     expect(S.lang).toBe('de')
     expect(S.langAuto).toBe(false)
     expect(S.workouts).toEqual([])
@@ -56,7 +65,7 @@ describe('starting over', () => {
   })
 
   it('restartedState keeps a language nobody picked yet marked as such', () => {
-    expect(restartedState({ lang: 'ar', langAuto: true })).toMatchObject({ lang: 'ar', langAuto: true, weighIn: false, gifSize: 'mini' })
+    expect(restartedState({ lang: 'ar', langAuto: true })).toMatchObject({ lang: 'ar', langAuto: true, weighIn: false, gifSize: 'full' })
   })
 
   it('another account signing in on this device starts from the same new profile', () => {
@@ -66,7 +75,7 @@ describe('starting over', () => {
     const S = useStore.getState().S
     expect(S.workouts).toEqual([])
     expect(S.weighIn).toBe(false)
-    expect(S.gifSize).toBe('mini')
+    expect(S.gifSize).toBe('full')
     expect(S.lang).toBe('de')
   })
 })

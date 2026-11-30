@@ -5,7 +5,11 @@ import { REST_MAX } from '../lib/duration.js'
 import { durationSheet } from './DurationWheel.jsx'
 import { Button } from './ui.jsx'
 import Icon from './Icon.jsx'
+import Elapsed from './Elapsed.jsx'
 import { SeasonDeco } from './Seasonal.jsx'
+import { useStore } from '../store/useStore.js'
+import { awaitingStart, isPaused, pauseWorkout, resumeWorkout, startWorkoutClock } from '../lib/workout-pause.js'
+import { finishWorkoutSheet } from '../sheets.jsx'
 
 const clock = sec => Math.floor(sec / 60) + ':' + String(sec % 60).padStart(2, '0')
 
@@ -92,26 +96,63 @@ function AutoRow({ paused, restart = true }) {
   )
 }
 
-export default function RestTimer() {
+// The workout's own clock, docked where the rest bar goes. Before Start it shows 0:00 and the
+// button; after it, the elapsed time with Pause and Finish. A rest or a hold takes the same slot
+// while it runs, so there is never more than one bar at the bottom of the screen.
+function WorkoutBar({ A }) {
+  const waiting = awaitingStart(A)
+  const paused = isPaused(A)
+  const update = useStore(s => s.update)
+  const start = () => update(s => { if (s.active) startWorkoutClock(s.active) })
+  const pause = () => {
+    const ui = useUI.getState()
+    if (isPaused(A)) { update(s => { if (s.active) resumeWorkout(s.active) }); ui.resumeAuto() }
+    else { update(s => { if (s.active) pauseWorkout(s.active) }); ui.pauseAuto() }
+  }
+  return <div id="timer" className={'workout' + (paused ? ' paused' : '') + (waiting ? ' waiting' : '')}>
+    <div className="tclock">
+      <span className="t">{waiting ? '0:00' : <Elapsed start={A.start} pausedAt={A.pausedAt} />}</span>
+      <span className="lbl">{waiting ? t('Ready when you are') : paused ? t('Paused') : t('Workout')}</span>
+    </div>
+    <div className="acts">
+      {waiting
+        ? <Button size="sm" variant="primary" icon="play" onClick={start}>{t('Start workout')}</Button>
+        : <>
+          <Button size="sm" className="pause" icon={paused ? 'play' : 'pause'}
+            aria-label={t(paused ? 'Resume workout' : 'Pause workout')} aria-pressed={!!paused} onClick={pause} />
+          <Button size="sm" variant="primary" icon="check" onClick={() => finishWorkoutSheet()}>{t('Finish')}</Button>
+        </>}
+    </div>
+  </div>
+}
+
+export default function RestTimer({ workout = false }) {
   const timer = useUI(s => s.timer)
   const work = useUI(s => s.work)
   const countIn = useUI(s => s.countIn)
   const autoSay = useUI(s => s.autoSay)
   const { addRest, skipRest, pauseRest, resumeRest, finishWorkEarly, stopWork, goNow, stopAuto } = useUI()
+  const A = useStore(s => s.S.active)
   const on = countIn || work || timer
+  // On the workout screen the bar never goes away: before Start it is the Start button, after it
+  // the workout clock. A rest or a hold takes over until it is dismissed. A saved workout being
+  // edited and a past workout being logged have no clock to start.
+  const live = workout && A && !A.backfill && A.editingWorkoutId == null ? A : null
+  const workoutBar = !on && live
+  const bar = !!on || !!workoutBar
   const actsRef = useRef(null)
   const skipFits = useSkipFits(actsRef, [!!timer && !work, t('Skip'), t('Dismiss')])
   // The page keeps room at its bottom for the bar (index.css body.resting), so the last set and
   // the Finish button can scroll clear of it.
   useEffect(() => {
-    document.body.classList.toggle('resting', !!on)
+    document.body.classList.toggle('resting', !!bar)
     return () => document.body.classList.remove('resting')
-  }, [!!on])
+  }, [!!bar])
   // The count-in's "3", "2", "1", "Go!", read out politely. Always in the page, in the same place,
   // so it is not a new region each time the bar changes from count-in to hold (a screen reader
   // reads a region that changes, not one that arrives with its words already in it).
   const say = <span className="vh" role="status" aria-live="polite">{autoSay}</span>
-  if (!on) return say
+  if (!on) return <>{say}{workoutBar && <WorkoutBar A={live} />}</>
   const pct = Math.max(0, Math.min(100, ((on.left ?? on.total) / on.total) * 100))
 
   if (countIn) {

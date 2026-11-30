@@ -19,7 +19,7 @@ describe('generated icon files', () => {
   })
 
   it('have the sizes each platform wants', () => {
-    for (const v of APP_ICON_VARIANTS) {
+    for (const v of ALT) {
       const preview = join(ROOT, `public/app-icons/${v.id}.png`)
       expect(pngInfo(readFileSync(preview))).toMatchObject({ width: PREVIEW, height: PREVIEW })
       expect(statSync(preview).size, v.id).toBeLessThanOrEqual(30 * 1024)
@@ -42,7 +42,8 @@ describe('generated icon files', () => {
   })
 
   it('match a fresh draw (the small ones; --check compares them all)', () => {
-    for (const v of APP_ICON_VARIANTS) {
+    // The default preview is the supplied MY GYM artwork, not a drawn glyph.
+    for (const v of ALT) {
       expect(readFileSync(join(ROOT, `public/app-icons/${v.id}.png`)).equals(draw(v, PREVIEW)), v.id).toBe(true)
     }
     const sky = APP_ICON_VARIANTS.find(v => v.id === 'sky')

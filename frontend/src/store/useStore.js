@@ -32,7 +32,7 @@ import { DEFAULT_TEMPLATE_ID } from '../lib/structuralBalanceTemplates.js'
 import { buildStarterPlan } from '../lib/starter.js'
 
 import { WC_DEFAULT } from '../lib/workout-controls.js'
-import { sanitizeAccent, NEW_ACCENT } from '../lib/accent.js'
+import { sanitizeAccent as cleanAccent, NEW_ACCENT } from '../lib/accent.js'
 import { registerExerciseAliases } from '../lib/exercise-aliases.js'
 
 const KEY = 'gym_state_v1'
@@ -348,9 +348,13 @@ export function freshState() {
   s.lang = detectedLang()
   s.langAuto = true
   s.weighIn = false
-  // Exercise animations: Small (v1.3.11), a thumbnail beside the exercise name that a tap opens,
-  // so the first set is on screen without scrolling. DEF stays 'full' for a profile saved before.
-  s.gifSize = 'mini'
+  // Exercise animations: the full clip by default, so an exercise opens at full size instead of a
+  // thumbnail with an Expand tap. Small is still there for anyone who picks it in Settings.
+  // DEF stays 'full' for a profile saved before this setting existed.
+  s.gifSize = 'full'
+  // Marks that this profile has seen the full-by-default media size, so the one-time upgrade of a
+  // saved 'mini' below never overrides a Small chosen afterwards. DEF deliberately leaves it out.
+  s.mediaFullDefault = true
   s.streakRuleAsk = false
   s.connLocal = false
   s.modules = {
@@ -372,6 +376,17 @@ export function freshState() {
   s.accent = NEW_ACCENT
   return s
 }
+
+// One-time upgrade of the old Small animation default: a profile that was seeded with 'mini' —
+// the default from v1.3.11 until now — opens exercises as a thumbnail. Everyone who never chose
+// Small explicitly gets the full clip; a later deliberate choice of Small keeps its own value.
+function upgradeMediaDefault(s) {
+  if (s.mediaFullDefault !== true && s.gifSize === 'mini') s.gifSize = 'full'
+  s.mediaFullDefault = true
+  return s
+}
+// Every copy coming back from disk, a backup or the server passes through this on its way in.
+const sanitizeAccent = s => upgradeMediaDefault(cleanAccent(s))
 
 function seedDefaultStarter(s) {
   if ((s.routines || []).length || (s.workouts || []).length) return false

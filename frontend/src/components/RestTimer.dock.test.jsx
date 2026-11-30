@@ -32,7 +32,7 @@ afterEach(() => {
   vi.useRealTimers()
 })
 
-const mount = () => act(() => root.render(<RestTimer />))
+const mount = (props = {}) => act(() => root.render(<RestTimer {...props} />))
 const sheetHost = () => {
   const el = document.createElement('div')
   document.body.appendChild(el)
@@ -184,5 +184,47 @@ describe('the docked rest bar', () => {
     act(() => useUI.getState().pauseRest())
     act(() => applyRestLeft(60))
     expect(useUI.getState().timer).toMatchObject({ left: 60, paused: true })
+  })
+})
+
+describe('the workout clock bar', () => {
+  const waiting = () => ({ id: 'w1', d: '2026-11-30', start: 1_000_000, awaitStart: true, cur: 0, entries: [] })
+  const live = () => ({ id: 'w1', d: '2026-11-30', start: Date.now(), cur: 0, entries: [] })
+
+  it('shows 0:00 and a Start button until the workout is started', () => {
+    act(() => useStore.setState({ S: { ...originalS, active: waiting() } }))
+    mount({ workout: true })
+    const bar = host.querySelector('#timer.workout.waiting')
+    expect(bar.querySelector('.t').textContent).toBe('0:00')
+    expect(bar.querySelector('.lbl').textContent).toBe('Ready when you are')
+    expect([...bar.querySelectorAll('.acts > button')].map(b => b.textContent.trim())).toEqual(['Start workout'])
+    expect(document.body.classList.contains('resting')).toBe(true)
+    act(() => bar.querySelector('.acts button').click())
+    expect(useStore.getState().S.active).toMatchObject({ start: expect.any(Number) })
+    expect(useStore.getState().S.active.awaitStart).toBeUndefined()
+    expect(host.querySelector('#timer.workout.waiting')).toBeNull()
+    expect([...host.querySelectorAll('#timer.workout .acts > button')].map(b => b.getAttribute('aria-label') || b.textContent.trim()))
+      .toEqual(['Pause workout', 'Finish'])
+  })
+
+  it('runs the clock only after Start, and lets a rest take the same slot', () => {
+    const A = live()
+    act(() => useStore.setState({ S: { ...originalS, active: A } }))
+    mount({ workout: true })
+    act(() => vi.advanceTimersByTime(65_000))
+    expect(host.querySelector('#timer.workout .t').textContent).toBe('1:05')
+    act(() => useUI.getState().startRest(60, 0))
+    expect(host.querySelector('#timer.workout')).toBeNull()
+    expect(host.querySelector('#timer.rest')).toBeTruthy()
+  })
+
+  it('pauses and resumes the workout clock from the bar', () => {
+    act(() => useStore.setState({ S: { ...originalS, active: live() } }))
+    mount({ workout: true })
+    act(() => host.querySelector('#timer .pause').click())
+    expect(useStore.getState().S.active.pausedAt).toBeGreaterThan(0)
+    expect(host.querySelector('#timer.workout.paused .lbl').textContent).toBe('Paused')
+    act(() => host.querySelector('#timer .pause').click())
+    expect(useStore.getState().S.active.pausedAt).toBeUndefined()
   })
 })
