@@ -10,7 +10,10 @@ import {
   applyEvents, bindWatchActions, bindWatchAppActions, startWatchSync, _setWatchPluginForTest, _resetWatchSync,
 } from './watch-sync.js'
 
-const T = 1_800_000_000_000
+// A fixed timestamp ages out: the weekly audit runs the suite with the clock six weeks ahead, and
+// then a 2027 fixture is already in the past when the watch stamps the phone's rest change now.
+// Anchor these events to the current clock instead, keeping their gaps in seconds.
+const T = Math.floor(Date.now() / 1000) * 1000 + 60_000
 beforeEach(() => { localStorage.clear(); _resetWatchSync() })
 
 const S1 = (over = {}) => ({
